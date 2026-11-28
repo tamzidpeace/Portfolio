@@ -1,0 +1,70 @@
+import { Link } from "react-router-dom";
+import { FiArrowUpRight } from "react-icons/fi";
+import { statusMeta, categoryMeta, type CatalogApp } from "@/data/apps.ts";
+
+interface AppCardProps {
+  app: CatalogApp;
+  index?: number;
+}
+
+function AppCard({ app, index }: AppCardProps): React.ReactElement {
+  const status = statusMeta[app.status];
+
+  return (
+    <Link
+      to={`/apps/${app.slug}`}
+      className="card card-hover group flex flex-col p-6 sm:p-7 h-full"
+      aria-label={`${app.name} — ${app.tagline}`}
+    >
+      {/* Top row: index · status */}
+      <div className="flex items-center justify-between mb-5">
+        <span className="font-mono text-xs text-faint">
+          {typeof index === "number" ? String(index + 1).padStart(2, "0") : "///"}
+        </span>
+        <span className="inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute">
+          <span className={`status-dot ${status.dotClass}`} />
+          {status.label}
+        </span>
+      </div>
+
+      {/* Name */}
+      <h3 className="font-display text-2xl font-semibold tracking-tight text-ink group-hover:text-accent transition-colors">
+        {app.name}
+        {app.nativeName && (
+          <span className="ml-2 text-base font-normal text-mute">{app.nativeName}</span>
+        )}
+      </h3>
+      <span className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-faint">
+        {categoryMeta[app.category].label}
+        {app.platforms.length > 0 && (
+          <span> · {app.platforms.slice(0, 3).join(" / ")}</span>
+        )}
+      </span>
+
+      {/* Tagline */}
+      <p className="mt-3 text-sm text-mute leading-relaxed flex-grow">
+        {app.tagline}
+      </p>
+
+      {/* Tech chips */}
+      <div className="mt-5 flex flex-wrap gap-1.5">
+        {app.tech.slice(0, 4).map((t) => (
+          <span key={t} className="chip">{t}</span>
+        ))}
+        {app.tech.length > 4 && (
+          <span className="chip">+{app.tech.length - 4}</span>
+        )}
+      </div>
+
+      {/* Footer */}
+      <div className="mt-6 pt-4 border-t border-line flex items-center justify-between">
+        <span className="font-mono text-[0.68rem] text-faint">
+          {app.version ? `v${app.version} · ` : ""}updated {app.updated.slice(0, 7)}
+        </span>
+        <FiArrowUpRight className="text-lg text-faint group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+      </div>
+    </Link>
+  );
+}
+
+export default AppCard;
