@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { BsArrowLeft, BsClock, BsTag } from "react-icons/bs";
-import Particle from "../Particle.tsx";
+import { FiArrowLeft, FiClock } from "react-icons/fi";
 import BlogMarkdown from "./BlogMarkdown.tsx";
 import type { BlogPostMeta } from "@/types/blog";
 
@@ -23,6 +22,18 @@ function BlogPost(): React.ReactElement {
   const [content, setContent] = useState<string>("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [progress, setProgress] = useState(0);
+
+  // Reading progress bar
+  useEffect(() => {
+    const onScroll = () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(total > 0 ? Math.min(1, window.scrollY / total) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!slug) {
@@ -74,72 +85,67 @@ function BlogPost(): React.ReactElement {
   }, [slug]);
 
   return (
-    <section className="relative min-h-screen py-20 mt-20">
-      <Particle />
+    <div className="pt-32 sm:pt-40 pb-10">
+      {/* Reading progress */}
+      <div
+        className="fixed top-16 left-0 right-0 h-[2px] z-40 origin-left"
+        style={{ transform: `scaleX(${progress})`, background: "var(--accent)" }}
+        aria-hidden="true"
+      />
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl relative z-10">
+      <div className="mx-auto w-full max-w-[760px] px-5 sm:px-8">
         {loading && (
-          <div className="flex justify-center items-center py-20">
-            <div className="spinner-border text-primary" role="status">
-              <span className="visually-hidden">Loading...</span>
+          <div className="route-loader">
+            <div className="pulse" role="status">
+              <span className="sr-only">Loading…</span>
             </div>
           </div>
         )}
 
         {!loading && error && (
-          <div className="text-center py-20">
-            <h2 className="text-2xl font-bold text-white mb-3">
-              {error === "Post not found" ? "404 — Post not found" : "Something went wrong"}
+          <div className="text-center py-16">
+            <p className="font-mono text-xs text-faint mb-5">
+              {error === "Post not found" ? "404" : "error"}
+            </p>
+            <h2 className="h-display text-3xl sm:text-4xl text-ink mb-4">
+              {error === "Post not found" ? "Post not found." : "Something went wrong."}
             </h2>
-            <p className="text-slate-300 mb-6">{error}</p>
-            <Link
-              to="/blogs"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white/5 hover:bg-purple-600 border border-white/10 hover:border-purple-500 text-white font-medium transition-all duration-300"
-            >
-              Back to Blog
+            <p className="text-mute mb-8">{error}</p>
+            <Link to="/blogs" className="btn btn-ghost">
+              <FiArrowLeft /> Back to all posts
             </Link>
           </div>
         )}
 
         {!loading && !error && meta && (
           <article>
-            {/* Back to all posts — left-aligned above title */}
-            <div className="flex justify-start mb-8">
-              <Link
-                to="/blogs"
-                className="inline-flex items-center space-x-2 py-2.5 px-6 rounded-full bg-white/5 hover:bg-purple-600 border border-white/10 hover:border-purple-500 text-white font-medium transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-purple-500/25"
-              >
-                <BsArrowLeft className="text-lg" />
-                <span>Back to all posts</span>
-              </Link>
-            </div>
+            {/* Back link */}
+            <Link
+              to="/blogs"
+              className="inline-flex items-center gap-2 font-mono text-xs text-faint hover:text-accent transition-colors"
+            >
+              <FiArrowLeft /> ~/blog
+            </Link>
 
             {/* Post header */}
-            <header className="mb-10">
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-5 leading-tight">
+            <header className="mt-8 mb-12 pb-10 border-b border-line">
+              <h1 className="h-display text-3xl sm:text-5xl text-ink leading-tight">
                 {meta.title}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-4 text-sm text-slate-400">
-                <span>{formatDate(meta.date)}</span>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[0.72rem] text-faint">
+                <span className="text-accent">{formatDate(meta.date)}</span>
                 {meta.readingTime && (
-                  <span className="flex items-center gap-1.5">
-                    <BsClock />
-                    {meta.readingTime}
+                  <span className="inline-flex items-center gap-1.5">
+                    <FiClock /> {meta.readingTime}
                   </span>
                 )}
               </div>
 
               {meta.tags?.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2 mt-4">
-                  <BsTag className="text-slate-500 text-sm" />
+                <div className="flex flex-wrap items-center gap-2 mt-5">
                   {meta.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 rounded-full text-xs font-medium bg-purple-500/10 border border-purple-500/30 text-purple-300"
-                    >
-                      #{tag}
-                    </span>
+                    <span key={tag} className="chip">#{tag}</span>
                   ))}
                 </div>
               )}
@@ -148,20 +154,22 @@ function BlogPost(): React.ReactElement {
             {/* Markdown content */}
             <BlogMarkdown content={content} />
 
-            {/* Back to all posts — bottom, centered, button style */}
-            <div className="mt-16 pt-8 border-t border-white/10 flex justify-center">
+            {/* Footer nav */}
+            <div className="mt-16 pt-8 border-t border-line flex flex-wrap items-center justify-between gap-4">
               <Link
                 to="/blogs"
-                className="inline-flex items-center space-x-2 py-3 px-8 rounded-full bg-white/5 hover:bg-purple-600 border border-white/10 hover:border-purple-500 text-white font-medium transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-purple-500/25"
+                className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-accent"
               >
-                <BsArrowLeft className="text-lg" />
-                <span>Back to all posts</span>
+                <FiArrowLeft /> All posts
               </Link>
+              <p className="font-mono text-[0.7rem] text-faint">
+                written by Arafat Kamal
+              </p>
             </div>
           </article>
         )}
       </div>
-    </section>
+    </div>
   );
 }
 

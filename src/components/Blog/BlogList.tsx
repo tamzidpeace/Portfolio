@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BsArrowRight, BsClock } from "react-icons/bs";
+import { FiArrowUpRight, FiClock } from "react-icons/fi";
 import type { BlogPostMeta } from "@/types/blog";
 
 interface BlogListProps {
@@ -18,63 +18,43 @@ function formatDate(iso: string): string {
 
 function BlogList({ posts }: BlogListProps): React.ReactElement {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div className="border-t border-line">
       {posts.map((post) => (
         <Link
           key={post.slug}
           to={`/blogs/${post.slug.toLowerCase()}`}
-          className="blog-card-link group h-full flex flex-col bg-slate-900/40 backdrop-blur-2xl border border-white/10 rounded-3xl overflow-hidden shadow-xl transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-purple-500/20 hover:border-purple-500/30 relative"
+          className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-5 sm:gap-10 py-8 border-b border-line hover:border-line-strong transition-colors"
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-purple-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+          {/* Date */}
+          <span className="font-mono text-[0.7rem] text-faint w-20 sm:w-28 shrink-0">
+            {formatDate(post.date)}
+          </span>
 
-          {/* Accent header strip in place of a cover image */}
-          <div className="relative h-32 overflow-hidden bg-gradient-to-br from-purple-600/30 via-pink-600/20 to-indigo-600/30">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-5xl font-bold text-white/20 group-hover:text-white/30 transition-colors duration-500">
-                {post.title.charAt(0)}
-              </span>
-            </div>
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-900/80 to-transparent" />
-          </div>
-
-          {/* Card content */}
-          <div className="flex flex-col flex-grow p-6 relative z-20">
-            <div className="flex items-center gap-3 text-xs text-slate-400 mb-3">
-              <span>{formatDate(post.date)}</span>
+          {/* Title + excerpt */}
+          <span className="min-w-0">
+            <span className="block font-display text-xl sm:text-3xl font-semibold tracking-tight text-ink group-hover:text-accent transition-colors leading-snug">
+              {post.title}
+            </span>
+            <span className="mt-2 block text-sm text-mute leading-relaxed line-clamp-2">
+              {post.excerpt}
+            </span>
+            <span className="mt-3 flex flex-wrap items-center gap-3">
+              {post.tags?.slice(0, 3).map((tag) => (
+                <span key={tag} className="chip">#{tag}</span>
+              ))}
               {post.readingTime && (
-                <span className="flex items-center gap-1">
-                  <BsClock className="text-[0.7rem]" />
-                  {post.readingTime}
+                <span className="font-mono text-[0.68rem] text-faint inline-flex items-center gap-1.5">
+                  <FiClock /> {post.readingTime}
                 </span>
               )}
-            </div>
-
-            <h3 className="text-xl font-bold text-white mb-3 group-hover:text-purple-400 transition-colors duration-300">
-              {post.title}
-            </h3>
-
-            <p className="text-slate-300 text-sm leading-relaxed mb-5 flex-grow">
-              {post.excerpt}
-            </p>
-
-            {post.tags?.length > 0 && (
-              <div className="flex flex-wrap gap-2 mb-5">
-                {post.tags.slice(0, 3).map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2.5 py-1 rounded-full text-[0.7rem] font-medium bg-white/5 border border-white/10 text-slate-300"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            )}
-
-            <span className="inline-flex items-center space-x-2 py-2.5 px-5 rounded-xl bg-white/5 group-hover:bg-purple-600 border border-white/10 group-hover:border-purple-500 text-white font-medium transition-all duration-300 mt-auto self-start">
-              <span>Read more</span>
-              <BsArrowRight className="text-base transition-transform duration-300 group-hover:translate-x-1" />
             </span>
-          </div>
+          </span>
+
+          {/* Read more */}
+          <span className="inline-flex items-center gap-2 font-mono text-[0.7rem] font-semibold text-accent self-center shrink-0">
+            <span className="hidden sm:inline">Read more</span>
+            <FiArrowUpRight className="text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </span>
         </Link>
       ))}
     </div>
