@@ -20,7 +20,7 @@ function Github(): React.ReactElement {
         </h2>
         <div className="mt-10 w-full card p-5 sm:p-8 overflow-x-auto flex justify-center">
           <GitHubCalendar
-            username="st-arafat"
+            username="tamzidpeace"
             blockSize={14}
             blockMargin={5}
             theme={colourTheme}
