@@ -1,4 +1,5 @@
 import cvPdf from "@/Assets/Arafat_Kamal_CV.pdf";
+import { catalogStats } from "@/data/apps.ts";
 
 export const profile = {
   name: "Arafat Kamal",
@@ -12,14 +13,14 @@ export const profile = {
   ],
   headline: ["I build", "useful software", "for people."],
   intro:
-    "Full-stack engineer by day, open-source builder after hours. I ship pragmatic tools — clipboard managers, privacy scrubbers, AQI dashboards — with a target of 300+ free, open-source applications in the pipeline.",
+    "Full-stack engineer by day, open-source builder after hours. I've shipped ERP, POS, e-commerce and diagnostic platforms for clients in Denmark and the Middle East — and I build pragmatic tools of my own: clipboard managers, privacy scrubbers, AQI dashboards.",
   bio: [
-    "I'm Arafat Kamal — a full-stack software engineer with 5+ years of experience shipping scalable web and mobile products with Laravel, Vue, React, Node.js and Flutter. I've delivered 45+ projects across ERP, POS, e-commerce, SaaS and diagnostic platforms.",
-    "Beyond client work, I'm building a catalog of open-source software: small, sharp tools that respect people — no ads, no tracking, no nonsense. The pipeline has 300+ app ideas; every ship lands in the catalog on this site.",
-    "I work with agentic AI workflows (Claude Code, Codex, MCP-orchestrated tooling) alongside traditional engineering — which is how one engineer can run a whole catalog.",
+    "I'm Arafat Kamal — a full-stack software engineer with 5+ years of experience shipping scalable web and mobile products with Laravel, Vue, React, Node.js and Flutter. I've delivered 60+ projects across ERP, POS, e-commerce, SaaS and diagnostic platforms.",
+    "Beyond client work, I build open-source software: small, sharp tools that respect people — no ads, no tracking, no nonsense. Everything I ship lands in the catalog on this site.",
+    "I work with agentic AI workflows (Claude Code, Codex, MCP-orchestrated tooling) alongside traditional engineering — which is how one engineer can ship this much.",
   ],
   email: "tamjedpeace@gmail.com",
-  location: "Bangladesh",
+  location: "Uttara, Dhaka",
   availability: "Open-source collaborations welcome",
   cvUrl: cvPdf,
   socials: {
@@ -31,8 +32,8 @@ export const profile = {
   currentRole: "Software Engineer @ Softzino Technologies",
   stats: [
     { value: "5+", label: "years engineering" },
-    { value: "45+", label: "projects delivered" },
-    { value: "300+", label: "apps in pipeline" },
+    { value: "60+", label: "projects delivered" },
+    { value: `${catalogStats.shipped}`, label: "apps in the catalog" },
   ],
   ticker: [
     "PHP", "Laravel", "TypeScript", "React", "Vue", "Node.js", "Flutter",
@@ -41,7 +42,7 @@ export const profile = {
   ],
   stack: {
     languages: ["PHP", "TypeScript", "JavaScript", "Dart", "Rust", "Java", "C++", "SQL"],
-    frameworks: ["Laravel", "Vue 3", "React", "Node.js", "Express", "Next.js", "Flutter", "Svelte", "Tauri"],
+    frameworks: ["Laravel", "Vue 3", "React", "Node.js", "Express", "Next.js", "Flutter", "Svelte", "Tauri", "NestJS (learning)"],
     dataAndOps: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "Docker", "AWS", "VPS"],
     craft: ["REST APIs", "Multi-tenancy", "Testing (Pest/Vitest)", "CI/CD", "Agentic AI · MCP", "LLM integration"],
   },
@@ -51,7 +52,7 @@ export const profile = {
       company: "Softzino Technologies",
       period: "Jun 2023 — Present",
       summary:
-        "Lead developer on Hishabi (multi-tenant inventory & POS, Laravel + Vue 3 + Inertia) and founding developer of Jibon Sheba (diagnostic management platform).",
+        "Primary engineer for the Softzino enterprise ecosystem — platform identity (OIDC SSO) and central billing connecting Hishabi, HRMS, Jibon Sheba, Petty Cash and Accounting. Lead developer on Hishabi (multi-tenant inventory & POS, Laravel + Vue 3 + Inertia); founding developer of Jibon Sheba.",
     },
     {
       role: "Full-Stack Web & Flutter Developer",

@@ -16,7 +16,7 @@ const Type: React.FC = () => {
           "software engineer",
           "open-source builder",
           "full-stack: laravel · react · flutter",
-          "target: 300+ free apps",
+          "shipping software since 2020",
         ],
         autoStart: true,
         loop: true,

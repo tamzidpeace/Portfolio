@@ -26,7 +26,7 @@ interface Cert {
 
 export default function Resume() {
   // Professional Summary from CV
-  const summary = "Full-Stack Software Engineer with 5+ years of experience building scalable, maintainable web and mobile solutions using Laravel, Vue, React, Node.js, and Flutter. Successfully delivered 45+ projects, including ERP, POS, E-Commerce, SaaS, and Diagnostic Management platforms. Passionate about clean code, modular architecture, and solving real-world business challenges through modern technologies. Ships production features using agentic AI workflows (Claude Code, Codex, MCP-based tool orchestration) alongside traditional development—achieving up to 3x delivery velocity on complex features—and integrates LLM APIs (OpenAI, Gemini) directly into products for intelligent automation.";
+  const summary = "Full-Stack Software Engineer with 5+ years of experience building scalable, maintainable web and mobile solutions using Laravel, React, Vue, Node.js, Next.js, and Flutter. Shipped 60+ projects across ERP, POS, E-Commerce, SaaS, and Diagnostic Management platforms. Architecting Softzino's multi-tenant enterprise resource platform — POS, HRMS, healthcare, accounting and petty cash in one ecosystem with database-per-tenant architecture, centralized billing and OAuth2/OIDC single sign-on. Passionate about clean code, modular architecture, and solving real-world business challenges. Ships production features using agentic AI workflows (Claude Code, Codex, MCP-based tool orchestration) alongside traditional development — achieving up to 3x delivery velocity on complex features — and integrates LLM APIs (OpenAI, Gemini) directly into products for intelligent automation.";
 
   const experiences: Experience[] = [
     {
@@ -34,7 +34,8 @@ export default function Resume() {
       company: "Softzino Technologies",
       date: "June 2023 – Present",
       desc: [
-        "Lead developer on Hishabi—a multi-tenant inventory & POS platform (Laravel, Vue 3, Inertia.js, TypeScript, PostgreSQL) serving ~10 active tenant businesses with real-time reporting, REST API integrations, and a growing partner ecosystem.",
+        "Primary engineer for Softzino Enterprise Resource Ecosystem — a unified multi-tenant platform (Laravel, React 19, Inertia.js, TypeScript, PostgreSQL, Redis) incorporating OpenID Connect SSO and central billing to connect Hishabi, HRMS, Jibon Sheba, Petty Cash and Accounting; directed console-product integrations, workspace provisioning workflows, subscription lifecycles, and event-driven microservices architecture migration paths.",
+        "Lead developer on Hishabi—a multi-tenant inventory & POS platform (Laravel, Vue 3, Inertia.js, TypeScript, PostgreSQL, Redis, Typesense) serving ~10 active tenant businesses; engineered core transactional modules including B2B multi-tier pricing, tax calculation, financial ledgers, system activity logging, and recurring subscriptions with authentication through OIDC SSO.",
         "Founding developer of Jibon Sheba—a diagnostic management platform; led Phase 1 end-to-end from architecture through production launch (role-based access control, lab test tracking, automated workflows, patient management) before transitioning ownership to a dedicated team to focus on Hishabi.",
         "Modernized Garage Inventory, a legacy multi-tenant codebase—refactored messy patterns into clean, maintainable modules and applied performance optimizations while preserving backward compatibility for existing tenants.",
         "Maintained 90%+ backend test coverage using PHPUnit and Pest, and established Vitest-based frontend testing patterns for the Vue 3/Inertia.js stack—including mocking strategies for Inertia, Ziggy, CASL, and internal design system components.",
@@ -78,34 +79,47 @@ export default function Resume() {
 
   const achievements: Cert[] = [
     {
-      name: "Honorable Mention",
-      issuer: "SUST CSE Carnival Programming Contest",
-      date: "Programming"
-    },
-    {
-      name: "2nd Place",
-      issuer: "SEC ICT Fest",
-      date: "Competition"
+      name: "2nd Position",
+      issuer: "SEC ICT Fest — Programming Contest",
+      date: "2017"
     },
     {
       name: "Top 10",
-      issuer: "SUST Techfest Hackathon",
-      date: "Hackathon"
+      issuer: "SUST Techfest — Hackathon",
+      date: "2019"
+    },
+    {
+      name: "Honorable Mention",
+      issuer: "SUST CSE Carnival — Programming Contest",
+      date: "2015"
     },
     {
       name: "Competitive Programming",
-      issuer: "Solved 100+ problems on UVA; Codechef rating: 1506",
+      issuer: "UVA 100+ solved · CodeChef rating 1506 · Codeforces · HackerRank 3-star (Problem Solving & SQL)",
       date: "Continuous"
     }
   ];
 
+  const certifications: Cert[] = [
+    { name: "Microservices Architecture — The Complete Guide", issuer: "Udemy", date: "2026" },
+    { name: "AWS Cloud Foundations", issuer: "AWS Training", date: "2025" },
+    { name: "Docker for the Absolute Beginner — Hands-On DevOps", issuer: "Udemy", date: "2026" },
+  ];
+
+  const awards: Cert[] = [
+    { name: "Softzino Excellence Award 2025", issuer: "Resilient Leadership", date: "2025" },
+    { name: "Softzino Excellence Award 2024", issuer: "Promising Star", date: "2024" },
+  ];
+
   const skills = [
     "PHP", "JavaScript", "TypeScript", "Dart", "Java", "C++",
-    "Laravel", "Node.js", "Express", "Vue.js", "React", "Next.js", "Flutter",
-    "Tailwind CSS", "Bootstrap", "MUI",
-    "MySQL", "PostgreSQL", "Firebase", "MongoDB",
-    "Git", "Docker", "AWS", "REST APIs", "CI/CD", "OneSignal",
-    "MCP", "RAG"
+    "Laravel", "Node.js", "Express", "NestJS (learning)", "Vue", "React", "Next.js", "Inertia.js", "Flutter",
+    "Tailwind CSS", "MUI", "Ant Design", "Shadcn",
+    "PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "Typesense",
+    "OAuth2", "OIDC / SSO", "JWT", "REST APIs", "GraphQL", "WebSocket", "WebRTC", "Pusher", "OneSignal",
+    "Docker", "AWS", "Nginx", "CI/CD", "GitHub Actions",
+    "PHPUnit", "Pest", "Vitest", "Playwright", "TDD",
+    "LLM APIs (OpenAI / Gemini)", "Claude Code · Codex · MCP",
   ];
 
   return (
@@ -208,6 +222,46 @@ export default function Resume() {
                   <Reveal key={index} delay={index * 70}>
                     <div className="card card-hover p-5 flex items-center gap-4">
                       <span className="font-mono text-accent text-sm">▸</span>
+                      <div>
+                        <h4 className="font-medium text-ink">{item.name}</h4>
+                        <p className="font-mono text-[0.7rem] text-faint mt-0.5">
+                          {item.issuer} • {item.date}
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+
+            {/* Certifications */}
+            <div>
+              <SectionHeader kicker="// certifications" title="Learned more." className="mb-8" />
+              <div className="space-y-3">
+                {certifications.map((item, index) => (
+                  <Reveal key={index} delay={index * 70}>
+                    <div className="card card-hover p-5 flex items-center gap-4">
+                      <span className="font-mono text-accent text-sm">▸</span>
+                      <div>
+                        <h4 className="font-medium text-ink">{item.name}</h4>
+                        <p className="font-mono text-[0.7rem] text-faint mt-0.5">
+                          {item.issuer} • {item.date}
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+
+            {/* Awards */}
+            <div>
+              <SectionHeader kicker="// awards" title="Recognized." className="mb-8" />
+              <div className="space-y-3">
+                {awards.map((item, index) => (
+                  <Reveal key={index} delay={index * 70}>
+                    <div className="card card-hover p-5 flex items-center gap-4">
+                      <span className="font-mono text-accent text-sm">★</span>
                       <div>
                         <h4 className="font-medium text-ink">{item.name}</h4>
                         <p className="font-mono text-[0.7rem] text-faint mt-0.5">

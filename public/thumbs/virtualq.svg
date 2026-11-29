@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="VirtualQ thumbnail">
+  <defs>
+    <linearGradient id="bg-virtualq" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b100d"/>
+      <stop offset="1" stop-color="#121a15"/>
+    </linearGradient>
+    <pattern id="grid-virtualq" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#18221c" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg-virtualq)"/>
+  <rect width="800" height="500" fill="url(#grid-virtualq)"/>
+  <rect x="0" y="0" width="800" height="4" fill="#46e08c" opacity="0.9"/>
+  <text x="48" y="92" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="20" fill="#46e08c">// professional · saas</text>
+  <text x="44" y="272" font-family="'Space Grotesk','Inter',system-ui,sans-serif" font-weight="600" font-size="76" fill="#e9eeeb" letter-spacing="-1">VirtualQ</text>
+  <rect x="48" y="304" width="72" height="4" fill="#46e08c"/>
+  <text x="48" y="356" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="19" fill="#8fa096">virtual queue — web + api + mobile</text>
+  <text x="752" y="464" text-anchor="end" font-family="'JetBrains Mono','SF Mono',Menlo,monospace" font-size="16" fill="#4c5852">arafat.kamal</text>
+</svg>

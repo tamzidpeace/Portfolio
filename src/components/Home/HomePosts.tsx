@@ -52,7 +52,7 @@ function HomePosts(): React.ReactElement {
         {posts.length === 0 ? (
           <Reveal className="mt-10">
             <div className="card p-8 text-center text-mute text-sm">
-              First posts are in the pipeline — check back soon.
+              First posts are on the way — check back soon.
             </div>
           </Reveal>
         ) : (

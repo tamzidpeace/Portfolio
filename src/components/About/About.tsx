@@ -104,7 +104,7 @@ function About(): React.ReactElement {
                 rel="noreferrer"
                 className="mt-auto inline-flex items-center gap-2.5 font-mono text-xs font-semibold text-accent"
               >
-                <AiFillGithub className="text-lg" /> watch the pipeline
+                <AiFillGithub className="text-lg" /> browse the catalog on GitHub
               </a>
             </div>
           </Reveal>

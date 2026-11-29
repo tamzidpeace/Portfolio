@@ -90,7 +90,7 @@ function Blog(): React.ReactElement {
 
         {!loading && !error && posts.length === 0 && (
           <div className="card p-10 mt-12 text-center text-mute text-sm">
-            No posts yet. The first ones are in the pipeline — check back soon!
+            No posts yet. The first ones are on the way — check back soon!
           </div>
         )}
 

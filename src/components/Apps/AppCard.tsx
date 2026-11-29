@@ -17,9 +17,21 @@ function AppCard({ app, index }: AppCardProps): React.ReactElement {
   return (
     <Link
       to={`/apps/${app.slug}`}
-      className="card card-hover group flex flex-col p-6 sm:p-7 h-full"
+      className="card card-hover group flex flex-col overflow-hidden p-6 sm:p-7 h-full"
       aria-label={`${app.name} — ${app.tagline}`}
     >
+      {/* Thumbnail — full-bleed to the card edges */}
+      {app.thumbnail && (
+        <div className="relative mb-6 -mx-6 sm:-mx-7 -mt-6 sm:-mt-7 h-36 sm:h-40 overflow-hidden border-b border-line bg-raise">
+          <img
+            src={app.thumbnail}
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover opacity-95 transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
+      )}
+
       {/* Top row: index · status */}
       <div className="flex items-center justify-between mb-5">
         <span className="font-mono text-xs text-faint">

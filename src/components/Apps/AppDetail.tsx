@@ -7,6 +7,7 @@ import {
   FiExternalLink,
   FiShield,
   FiCheck,
+  FiLock,
 } from "react-icons/fi";
 import { AiFillGithub } from "react-icons/ai";
 import AppCard from "./AppCard.tsx";
@@ -100,11 +101,22 @@ function AppDetailView({ app }: { app: CatalogApp }): React.ReactElement {
           <p className="mt-5 text-mute text-lg sm:text-xl max-w-2xl leading-relaxed">
             {app.tagline}
           </p>
+
+          {/* Thumbnail banner */}
+          {app.thumbnail && (
+            <div className="mt-9 card overflow-hidden !rounded-2xl bg-raise">
+              <img
+                src={app.thumbnail}
+                alt={`${app.name} preview`}
+                className="h-56 sm:h-72 w-full object-cover"
+              />
+            </div>
+          )}
         </Reveal>
 
-        {/* Action buttons */}
+        {/* Action buttons — or an overview-only note when there's nothing to link */}
         <Reveal delay={160}>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap items-center gap-3">
             {/* Primary action: repo when open source, live site for client work */}
             {app.links.repo ? (
               <ActionLink href={app.links.repo} icon={<AiFillGithub className="text-base" />} primary>
@@ -136,6 +148,11 @@ function AppDetailView({ app }: { app: CatalogApp }): React.ReactElement {
               <ActionLink href={app.links.privacy} icon={<FiShield className="text-base" />}>
                 Privacy
               </ActionLink>
+            )}
+            {!app.links.repo && !app.links.site && (
+              <span className="chip inline-flex items-center gap-2">
+                <FiLock className="text-accent" /> No public link — overview only
+              </span>
             )}
           </div>
         </Reveal>
@@ -245,7 +262,7 @@ function AppDetail(): React.ReactElement {
         <h1 className="h-display text-3xl sm:text-5xl text-ink">
           This app isn't in the catalog<span className="text-accent">.</span>
         </h1>
-        <p className="mt-4 text-mute">It may not be shipped yet — check the pipeline.</p>
+        <p className="mt-4 text-mute">It may not be published yet — check back soon.</p>
         <Link to="/apps" className="btn btn-solid mt-8">
           <FiArrowLeft /> Back to catalog
         </Link>

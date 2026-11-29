@@ -65,7 +65,7 @@ function AppsIndex(): React.ReactElement {
               <span className="text-accent font-semibold">
                 {String(catalogStats.shipped).padStart(2, "0")}
               </span>{" "}
-              shipped
+              in catalog
             </span>
             <span>
               <span className="text-accent font-semibold">
@@ -78,9 +78,6 @@ function AppsIndex(): React.ReactElement {
                 {String(catalogStats.professional).padStart(2, "0")}
               </span>{" "}
               client work
-            </span>
-            <span>
-              <span className="text-accent font-semibold">{catalogStats.pipeline}+</span> in pipeline
             </span>
           </div>
         </Reveal>
@@ -172,23 +169,6 @@ function AppsIndex(): React.ReactElement {
         )}
 
         {/* Pipeline note */}
-        <Reveal className="mt-14">
-          <div className="card p-7 sm:p-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-            <div>
-              <span className="kicker mb-3">// pipeline</span>
-              <p className="font-display text-xl sm:text-2xl font-semibold text-ink">
-                {catalogStats.pipeline}+ more in the pipeline.
-              </p>
-              <p className="mt-2 text-sm text-mute leading-relaxed max-w-xl">
-                The catalog grows as each app ships — new entries land here
-                regularly with repo, docs and downloads.
-              </p>
-            </div>
-            <span className="chip !text-accent !border-accent/40 whitespace-nowrap">
-              ★ watch the repo
-            </span>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
