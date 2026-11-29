@@ -1,5 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import Preloader from "@/components/Pre.tsx";
 import Navbar from "@/components/Navbar.tsx";
 import Footer from "@/components/Footer.tsx";
@@ -55,6 +56,7 @@ function App() {
   return (
     <ErrorBoundary>
       <Router>
+        <Analytics />
         <Preloader load={load} />
         <div className="App flex min-h-screen flex-col" id={load ? "no-scroll" : "scroll"}>
           <Navbar />

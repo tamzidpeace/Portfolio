@@ -7,6 +7,7 @@ module.exports = {
     'react-pdf': '<rootDir>/__mocks__/react-pdf.js',
     'tsparticles': '<rootDir>/__mocks__/tsparticles.js',
     'rehype-highlight': '<rootDir>/__mocks__/rehype-highlight.js',
+    '@vercel/analytics/react': '<rootDir>/__mocks__/@vercel/analytics/react.js',
   },
   testEnvironment: 'jsdom',
   testEnvironmentOptions: {
