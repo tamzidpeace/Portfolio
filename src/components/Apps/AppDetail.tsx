@@ -16,6 +16,7 @@ import {
   getRelatedApps,
   statusMeta,
   categoryMeta,
+  kindMeta,
   type CatalogApp,
 } from "@/data/apps.ts";
 
@@ -104,15 +105,24 @@ function AppDetailView({ app }: { app: CatalogApp }): React.ReactElement {
         {/* Action buttons */}
         <Reveal delay={160}>
           <div className="mt-9 flex flex-wrap gap-3">
-            <ActionLink href={app.links.repo} icon={<AiFillGithub className="text-base" />} primary>
-              GitHub repo
-            </ActionLink>
+            {/* Primary action: repo when open source, live site for client work */}
+            {app.links.repo ? (
+              <ActionLink href={app.links.repo} icon={<AiFillGithub className="text-base" />} primary>
+                GitHub repo
+              </ActionLink>
+            ) : (
+              app.links.site && (
+                <ActionLink href={app.links.site} icon={<FiExternalLink className="text-base" />} primary>
+                  Visit site
+                </ActionLink>
+              )
+            )}
             {app.links.download && (
               <ActionLink href={app.links.download} icon={<FiDownload className="text-base" />}>
                 Download
               </ActionLink>
             )}
-            {app.links.site && (
+            {app.links.site && app.links.repo && (
               <ActionLink href={app.links.site} icon={<FiExternalLink className="text-base" />}>
                 Live app
               </ActionLink>
@@ -184,8 +194,12 @@ function AppDetailView({ app }: { app: CatalogApp }): React.ReactElement {
                   </span>
                 }
               />
+              <MetaRow label="Type" value={kindMeta[app.kind].label} />
               <MetaRow label="Version" value={app.version ? `v${app.version}` : "—"} />
-              <MetaRow label="License" value={app.license ?? "Open source"} />
+              <MetaRow
+                label="License"
+                value={app.license ?? (app.kind === "professional" ? "Client project" : "Open source")}
+              />
               <MetaRow label="Platforms" value={app.platforms.join(", ")} />
               <MetaRow label="Updated" value={formatUpdated(app.updated)} />
             </aside>

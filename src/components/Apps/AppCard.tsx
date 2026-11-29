@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FiArrowUpRight } from "react-icons/fi";
-import { statusMeta, categoryMeta, type CatalogApp } from "@/data/apps.ts";
+import { statusMeta, categoryMeta, kindMeta, type CatalogApp } from "@/data/apps.ts";
 
 interface AppCardProps {
   app: CatalogApp;
@@ -9,6 +9,10 @@ interface AppCardProps {
 
 function AppCard({ app, index }: AppCardProps): React.ReactElement {
   const status = statusMeta[app.status];
+  // Don't repeat the category in the platform list (e.g. "Web · Web")
+  const platforms = app.platforms.filter(
+    (p) => p.toLowerCase() !== categoryMeta[app.category].label.toLowerCase()
+  );
 
   return (
     <Link
@@ -35,9 +39,10 @@ function AppCard({ app, index }: AppCardProps): React.ReactElement {
         )}
       </h3>
       <span className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-faint">
-        {categoryMeta[app.category].label}
-        {app.platforms.length > 0 && (
-          <span> · {app.platforms.slice(0, 3).join(" / ")}</span>
+        {kindMeta[app.kind].label}
+        <span> · {categoryMeta[app.category].label}</span>
+        {platforms.length > 0 && (
+          <span> · {platforms.slice(0, 3).join(" / ")}</span>
         )}
       </span>
 

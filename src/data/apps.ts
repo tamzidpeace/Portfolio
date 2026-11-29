@@ -2,8 +2,10 @@ export type AppStatus = "live" | "beta" | "building";
 
 export type AppCategory = "desktop" | "web" | "pwa" | "mobile" | "plugin";
 
+export type AppKind = "personal" | "professional";
+
 export interface AppLink {
-  repo: string;
+  repo?: string;
   site?: string;
   docs?: string;
   download?: string;
@@ -18,6 +20,8 @@ export interface CatalogApp {
   tagline: string;
   description: string;
   category: AppCategory;
+  /** personal = open-source side projects · professional = client/company work */
+  kind: AppKind;
   platforms: string[];
   tech: string[];
   status: AppStatus;
@@ -34,6 +38,7 @@ export interface CatalogApp {
  * the index and detail pages render straight from this file.
  */
 export const apps: CatalogApp[] = [
+  // ─── Personal · open source ───────────────────────────────────────
   {
     slug: "clipo",
     name: "Clipo",
@@ -41,6 +46,7 @@ export const apps: CatalogApp[] = [
     description:
       "A cross-platform clipboard history and snippet manager. Paste smarter: searchable history, pinned snippets, and instant recall across Windows, macOS and Linux — built natively with Tauri v2.",
     category: "desktop",
+    kind: "personal",
     platforms: ["Windows", "macOS", "Linux"],
     tech: ["Rust", "Tauri v2", "Svelte 5", "TypeScript"],
     status: "building",
@@ -65,6 +71,7 @@ export const apps: CatalogApp[] = [
     description:
       "A directory of Bangladeshi newspapers with clean, ad-free reading. Rebuilt statically every hour — no database, no tracking, no clutter. Free and MIT-licensed.",
     category: "web",
+    kind: "personal",
     platforms: ["Web"],
     tech: ["TypeScript", "Static site", "Hourly rebuilds"],
     status: "beta",
@@ -90,6 +97,7 @@ export const apps: CatalogApp[] = [
     description:
       "An offline-ready metadata scrubber for JPEG, PNG, WebP and PDF files. Everything runs client-side: your files never leave your device. Strip GPS tags, author names, device info before sharing.",
     category: "web",
+    kind: "personal",
     platforms: ["Web", "Offline-ready"],
     tech: ["TypeScript", "Client-side only", "PWA-ready"],
     status: "live",
@@ -113,6 +121,7 @@ export const apps: CatalogApp[] = [
     description:
       "A progressive web app showing real-time Air Quality Index with practical health advice. Built for Bangladesh's air, bilingual by default, installable and works on any phone.",
     category: "pwa",
+    kind: "personal",
     platforms: ["Web", "Android", "iOS"],
     tech: ["React", "Vite", "TypeScript", "PWA", "Open-Meteo API"],
     status: "live",
@@ -135,6 +144,7 @@ export const apps: CatalogApp[] = [
     description:
       "A real-time context-window monitor, bloat inspector and configurable threshold guard for Antigravity. Know exactly how much context your agent session is burning — before it degrades.",
     category: "plugin",
+    kind: "personal",
     platforms: ["Antigravity"],
     tech: ["HTML", "TypeScript", "Editor tooling"],
     status: "live",
@@ -156,6 +166,7 @@ export const apps: CatalogApp[] = [
     description:
       "An Android app that blocks touch input so you can hand your phone to a kid, show a photo, or play a video without accidental taps. Overlay settings, simple and battery-friendly.",
     category: "mobile",
+    kind: "personal",
     platforms: ["Android"],
     tech: ["Flutter", "Dart", "Android"],
     status: "live",
@@ -181,6 +192,7 @@ export const apps: CatalogApp[] = [
     description:
       "An early-stage, open-source writing project. Scope and write-ups are landing in the repository as it takes shape.",
     category: "web",
+    kind: "personal",
     platforms: ["Web"],
     tech: ["TypeScript"],
     status: "building",
@@ -188,6 +200,152 @@ export const apps: CatalogApp[] = [
     links: {
       repo: "https://github.com/tamzidpeace/lekhok",
     },
+  },
+
+  // ─── Professional · client & company work ─────────────────────────
+  {
+    slug: "hishabi",
+    name: "Hishabi",
+    tagline: "Multi-tenant inventory & POS platform serving real businesses.",
+    description:
+      "Lead developer on Hishabi — a multi-tenant inventory and POS platform built with Laravel and Vue. Multi-package architecture, REST APIs and real-time reporting for active tenant businesses, plus a growing partner ecosystem.",
+    category: "web",
+    kind: "professional",
+    platforms: ["Web"],
+    tech: ["Laravel", "Vue 3", "Inertia.js", "TypeScript", "PostgreSQL"],
+    status: "live",
+    updated: "2026-11-01",
+    links: {
+      site: "https://hishabi.com",
+    },
+    highlights: [
+      "Multi-tenant architecture serving ~10 active tenant businesses",
+      "Real-time reporting and REST API integrations",
+      "Two-tier M2M authentication design for inter-app integration",
+      "90%+ backend test coverage with PHPUnit and Pest",
+    ],
+  },
+  {
+    slug: "jibon-sheba",
+    name: "Jibon Sheba",
+    tagline: "Diagnostic management platform — founded end-to-end.",
+    description:
+      "Founding developer of Jibon Sheba, a diagnostic management system. Led Phase 1 from architecture through production launch: role-based access control, lab test tracking, automated workflows and patient management.",
+    category: "web",
+    kind: "professional",
+    platforms: ["Web"],
+    tech: ["Laravel", "Vue", "RBAC", "Workflow automation"],
+    status: "live",
+    updated: "2024-06-01",
+    links: {
+      site: "https://jibonsheba.com",
+    },
+    highlights: [
+      "Led Phase 1 end-to-end — architecture to production launch",
+      "Role-based access control and lab test tracking",
+      "Automated workflows and patient management",
+    ],
+  },
+  {
+    slug: "limadi",
+    name: "Limadi",
+    tagline: "Fleet management with real-time routing and vehicle tracking.",
+    description:
+      "A fleet management platform for Limadi (Denmark) with real-time route optimization and vehicle tracking. Laravel backend, Flutter mobile app and a React admin dashboard.",
+    category: "web",
+    kind: "professional",
+    platforms: ["Web", "Android", "iOS"],
+    tech: ["Laravel", "Flutter", "React"],
+    status: "live",
+    updated: "2023-02-01",
+    links: {
+      site: "https://limadi.dk",
+    },
+    highlights: [
+      "Real-time route optimization and vehicle tracking",
+      "Laravel backend with a Flutter mobile app",
+      "React admin dashboard",
+    ],
+  },
+  {
+    slug: "ibm-school",
+    name: "IBM",
+    tagline: "School management for Ibrahim Memorial Shikkha Niketon.",
+    description:
+      "A school management system for Ibrahim Memorial Shikkha Niketon. The school manages students, teachers and parents in one place — plus admissions and school events.",
+    category: "web",
+    kind: "professional",
+    platforms: ["Web"],
+    tech: ["Web application", "Admissions", "Parent portal"],
+    status: "live",
+    updated: "2021-12-01",
+    links: {
+      site: "https://ibm.orbitsource.net/",
+    },
+    highlights: [
+      "Students, teachers and parents managed in one system",
+      "Admission and school-event management",
+    ],
+  },
+  {
+    slug: "maway",
+    name: "Maway",
+    tagline: "Driving-school management connecting instructors and students.",
+    description:
+      "A driving management system for Maway. Driving schools manage instructors and students — instructors publish their skills, and students book lessons from renowned schools.",
+    category: "web",
+    kind: "professional",
+    platforms: ["Web"],
+    tech: ["Web application", "Bookings"],
+    status: "live",
+    updated: "2022-11-01",
+    links: {
+      site: "https://maway.atiar.info/",
+    },
+    highlights: [
+      "Driving schools manage instructors and students",
+      "Instructor skill profiles and student lesson booking",
+    ],
+  },
+  {
+    slug: "unimass",
+    name: "Unimass",
+    tagline: "Corporate web presence for Unimass Holdings Ltd.",
+    description:
+      "Corporate portfolio site for Unimass Holdings Ltd. — creating greater value of living for clients, landowners and stakeholders since 2010, built on long-term, mutually beneficial relationships.",
+    category: "web",
+    kind: "professional",
+    platforms: ["Web"],
+    tech: ["Corporate site"],
+    status: "live",
+    updated: "2022-08-01",
+    links: {
+      site: "https://unimassportfolio.atiar.info/",
+    },
+    highlights: [
+      "Corporate presence for an established holdings company",
+      "Content for clients, landowners and stakeholders",
+    ],
+  },
+  {
+    slug: "ebox-live",
+    name: "Ebox-Live",
+    tagline: "An FTP media server for movies, series and documentaries.",
+    description:
+      "An FTP media server — browse and stream free movies, TV series and documentaries. Contents are regularly updated, with the latest multimedia always available.",
+    category: "web",
+    kind: "professional",
+    platforms: ["Web"],
+    tech: ["FTP", "Media server"],
+    status: "live",
+    updated: "2021-06-01",
+    links: {
+      site: "http://103.49.168.173/home",
+    },
+    highlights: [
+      "Movies, TV series and documentaries in one server",
+      "Regularly updated content library",
+    ],
   },
 ];
 
@@ -205,8 +363,15 @@ export const categoryMeta: Record<AppCategory, { label: string }> = {
   plugin: { label: "Plugin" },
 };
 
+export const kindMeta: Record<AppKind, { label: string }> = {
+  personal: { label: "Personal" },
+  professional: { label: "Professional" },
+};
+
 export const catalogStats = {
   shipped: apps.length,
+  personal: apps.filter((a) => a.kind === "personal").length,
+  professional: apps.filter((a) => a.kind === "professional").length,
   pipeline: 300,
 };
 
@@ -216,18 +381,20 @@ export function getApp(slug: string): CatalogApp | undefined {
 }
 
 export function getFeaturedApps(count = 3): CatalogApp[] {
-  const featured = apps.filter((a) => a.featured);
-  return (featured.length >= count ? featured : [...featured, ...apps]).slice(0, count);
+  const personal = apps.filter((a) => a.kind === "personal");
+  const featured = personal.filter((a) => a.featured);
+  return (featured.length >= count ? featured : [...featured, ...personal]).slice(0, count);
 }
 
 export function getRelatedApps(slug: string, count = 3): CatalogApp[] {
   const current = getApp(slug);
   if (!current) return apps.slice(0, count);
-  const sameCategory = apps.filter(
-    (a) => a.slug !== current.slug && a.category === current.category
-  );
-  const others = apps.filter(
-    (a) => a.slug !== current.slug && a.category !== current.category
-  );
-  return [...sameCategory, ...others].slice(0, count);
+  const others = apps.filter((a) => a.slug !== current.slug);
+  // Rank: same kind first, then same category
+  const scored = others.map((a) => ({
+    app: a,
+    score: (a.kind === current.kind ? 2 : 0) + (a.category === current.category ? 1 : 0),
+  }));
+  scored.sort((x, y) => y.score - x.score);
+  return scored.slice(0, count).map((s) => s.app);
 }

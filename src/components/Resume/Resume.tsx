@@ -1,6 +1,7 @@
 import { FiDownload } from "react-icons/fi";
 import Reveal from "@/components/ui/Reveal.tsx";
 import SectionHeader from "@/components/ui/Section.tsx";
+import { profile } from "@/data/profile.ts";
 
 // Resume Data Interfaces
 interface Experience {
@@ -120,7 +121,7 @@ export default function Resume() {
             {summary}
           </p>
           <a
-            href={pdfUrl}
+            href={profile.cvUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-solid mt-8"
