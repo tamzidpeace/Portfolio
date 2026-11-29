@@ -1,6 +1,6 @@
 {
   "name": "portfolio",
-  "homepage": "https://arafatpeace.xyz",
+  "homepage": "https://curious-arafat.vercel.app",
   "version": "2.0.1",
   "private": true,
   "dependencies": {
@@ -29,6 +29,8 @@
   },
   "scripts": {
     "dev": "vite",
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "prebuild": "npm run sitemap",
     "build": "vite build",
     "test": "jest"
   },

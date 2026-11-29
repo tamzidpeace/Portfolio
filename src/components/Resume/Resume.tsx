@@ -2,6 +2,7 @@ import { FiDownload } from "react-icons/fi";
 import Reveal from "@/components/ui/Reveal.tsx";
 import SectionHeader from "@/components/ui/Section.tsx";
 import { profile } from "@/data/profile.ts";
+import usePageMeta from "@/hooks/usePageMeta.ts";
 
 // Resume Data Interfaces
 interface Experience {
@@ -25,6 +26,12 @@ interface Cert {
 }
 
 export default function Resume() {
+  usePageMeta({
+    title: "Résumé",
+    description:
+      "Full-Stack Software Engineer — 5+ years, 60+ shipped projects. Softzino Technologies (multi-tenant ERP ecosystem, OIDC SSO, billing). SUST CSE graduate.",
+    path: "/resume",
+  });
   // Professional Summary from CV
   const summary = "Full-Stack Software Engineer with 5+ years of experience building scalable, maintainable web and mobile solutions using Laravel, React, Vue, Node.js, Next.js, and Flutter. Shipped 60+ projects across ERP, POS, E-Commerce, SaaS, and Diagnostic Management platforms. Architecting Softzino's multi-tenant enterprise resource platform — POS, HRMS, healthcare, accounting and petty cash in one ecosystem with database-per-tenant architecture, centralized billing and OAuth2/OIDC single sign-on. Passionate about clean code, modular architecture, and solving real-world business challenges. Ships production features using agentic AI workflows (Claude Code, Codex, MCP-based tool orchestration) alongside traditional development — achieving up to 3x delivery velocity on complex features — and integrates LLM APIs (OpenAI, Gemini) directly into products for intelligent automation.";
 

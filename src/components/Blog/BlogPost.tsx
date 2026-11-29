@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import { FiArrowLeft, FiClock } from "react-icons/fi";
 import BlogMarkdown from "./BlogMarkdown.tsx";
 import type { BlogPostMeta } from "@/types/blog";
+import usePageMeta from "@/hooks/usePageMeta.ts";
+import { SITE_URL } from "@/data/site.ts";
 
 const MANIFEST_URL = "/blogs/manifest.json";
 
@@ -23,6 +25,25 @@ function BlogPost(): React.ReactElement {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
+
+  usePageMeta(
+    meta
+      ? {
+          title: meta.title,
+          description: meta.excerpt,
+          path: `/blogs/${meta.slug}`,
+          type: "article",
+          publishedTime: meta.date,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: meta.title,
+            datePublished: meta.date,
+            author: { "@type": "Person", name: "Arafat Kamal", url: SITE_URL },
+          },
+        }
+      : { title: "Writing", path: "/blogs", noindex: true },
+  );
 
   // Reading progress bar
   useEffect(() => {
