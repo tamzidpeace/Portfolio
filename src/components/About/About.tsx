@@ -1,45 +1,126 @@
 import React from "react";
-import Particle from "../Particle.tsx";
+import { FiArrowUpRight, FiBriefcase, FiAward } from "react-icons/fi";
+import { AiFillGithub } from "react-icons/ai";
 import Github from "./Github.tsx";
 import TechArsenal from "./TechArsenal.tsx";
-import Aboutcard from "./AboutCard.tsx";
-import laptopImg from "../../Assets/about.png";
+import Reveal from "@/components/ui/Reveal.tsx";
+import { profile } from "@/data/profile.ts";
 
 function About(): React.ReactElement {
   return (
-    <section className="relative min-h-screen py-20">
-      <Particle />
-      
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        {/* About Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
-          {/* Text Content */}
-          <div className="space-y-6">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white">
-              Know Who <strong className="text-gradient">I'M</strong>
-            </h1>
-            <Aboutcard />
-          </div>
+    <div className="pt-36 sm:pt-44">
+      <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
+        {/* Header */}
+        <Reveal>
+          <span className="kicker">~/about</span>
+          <h1 className="h-display text-4xl sm:text-6xl lg:text-7xl text-ink mt-7">
+            The engineer behind<br className="hidden sm:block" /> the catalog
+            <span className="text-accent">.</span>
+          </h1>
+        </Reveal>
 
-          {/* Image */}
-          <div className="flex justify-center lg:justify-end mt-8 lg:mt-0">
-            <img
-              src={laptopImg}
-              alt="about"
-              className="w-full max-w-md h-auto rounded-2xl shadow-2xl hover:scale-105 transition-transform duration-300"
-            />
-          </div>
+        {/* Bento */}
+        <div className="grid md:grid-cols-3 gap-5 mt-14">
+          {/* Bio — spans 2 */}
+          <Reveal className="md:col-span-2">
+            <div className="card p-7 sm:p-9 h-full">
+              <span className="kicker mb-6">// the story</span>
+              <div className="space-y-5">
+                {profile.bio.map((para, i) => (
+                  <p key={i} className="text-ink/90 leading-relaxed">
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Quick facts */}
+          <Reveal delay={100}>
+            <div className="card p-7 sm:p-9 h-full flex flex-col justify-between gap-8">
+              <div>
+                <span className="kicker mb-6">// facts</span>
+                <ul className="space-y-4 text-sm">
+                  <li className="flex items-start gap-3 text-mute">
+                    <FiBriefcase className="text-accent mt-0.5 shrink-0" />
+                    <span>{profile.currentRole}</span>
+                  </li>
+                  <li className="flex items-start gap-3 text-mute">
+                    <FiAward className="text-accent mt-0.5 shrink-0" />
+                    <span>
+                      {profile.education.degree}, {profile.education.institution}
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <a
+                href={profile.cvUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-solid w-full"
+              >
+                Full résumé <FiArrowUpRight className="text-base" />
+              </a>
+            </div>
+          </Reveal>
+
+          {/* Experience timeline — spans 2 */}
+          <Reveal delay={150} className="md:col-span-2">
+            <div className="card p-7 sm:p-9 h-full">
+              <span className="kicker mb-8">// where I've shipped</span>
+              <ol className="relative space-y-9 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-line">
+                {profile.experience.map((exp) => (
+                  <li key={exp.company} className="relative pl-9">
+                    <span className="absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full border-2 border-accent bg-bg" />
+                    <div className="flex flex-wrap items-baseline gap-x-3">
+                      <h3 className="font-display text-lg sm:text-xl font-semibold text-ink">
+                        {exp.role}
+                      </h3>
+                      <span className="text-accent font-medium">@ {exp.company}</span>
+                      <span className="font-mono text-[0.7rem] text-faint">{exp.period}</span>
+                    </div>
+                    <p className="mt-2.5 text-sm text-mute leading-relaxed">{exp.summary}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Reveal>
+
+          {/* How I ship card */}
+          <Reveal delay={220}>
+            <div className="card p-7 sm:p-9 h-full flex flex-col gap-5">
+              <span className="kicker">// force multiplier</span>
+              <p className="font-display text-xl font-semibold text-ink leading-snug">
+                One engineer, catalog-scale output.
+              </p>
+              <p className="text-sm text-mute leading-relaxed">
+                Agentic AI workflows — Claude Code, Codex, MCP-orchestrated tools —
+                work alongside traditional engineering. Systematic review keeps the
+                quality; automation keeps the pace.
+              </p>
+              <a
+                href={profile.socials.github}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-auto inline-flex items-center gap-2.5 font-mono text-xs font-semibold text-accent"
+              >
+                <AiFillGithub className="text-lg" /> browse the catalog on GitHub
+              </a>
+            </div>
+          </Reveal>
         </div>
 
-        {/* Technical Arsenal Section */}
-        <TechArsenal />
+        {/* Tech arsenal */}
+        <div className="mt-24">
+          <TechArsenal />
+        </div>
 
-        {/* GitHub Section */}
-        <div className="text-center pt-20">
+        {/* GitHub activity */}
+        <div className="mt-24">
           <Github />
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 

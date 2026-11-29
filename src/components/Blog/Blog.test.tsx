@@ -62,8 +62,9 @@ test('renders tag pills', async () => {
     </MemoryRouter>
   );
 
+  // Tags appear both as filter buttons and on post cards — use getAllByText
   await waitFor(() => {
-    expect(screen.getByText('#general')).toBeInTheDocument();
+    expect(screen.getAllByText('#general').length).toBeGreaterThan(0);
   });
-  expect(screen.getByText('#react')).toBeInTheDocument();
+  expect(screen.getAllByText('#react').length).toBeGreaterThan(0);
 });

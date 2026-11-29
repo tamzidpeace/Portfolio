@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import Particle from "../Particle.tsx";
 
 const LAST_UPDATED = "8 August 2026";
 const CONTACT_EMAIL = "tamjedpeace@gmail.com";
@@ -53,10 +52,10 @@ function Section({
 }): React.ReactElement {
   return (
     <section className="mb-10">
-      <h2 className="text-xl font-semibold mb-3 text-[var(--text-primary)]">
+      <h2 className="font-display text-xl font-semibold mb-3 text-ink">
         {title}
       </h2>
-      <div className="text-[var(--text-secondary)] leading-relaxed space-y-3">
+      <div className="text-mute leading-relaxed space-y-3">
         {children}
       </div>
     </section>
@@ -66,31 +65,21 @@ function Section({
 function TouchBlockPrivacy(): React.ReactElement {
   return (
     <section className="relative min-h-screen py-20">
-      <Particle />
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl relative z-10">
+      <div className="mx-auto w-full max-w-3xl px-5 sm:px-8 relative z-10 pt-16">
         <div className="text-center mb-12">
-          <h1 className="text-4xl sm:text-5xl font-bold text-[var(--text-primary)] mb-4">
-            Privacy <strong className="text-gradient">Policy</strong>
+          <span className="kicker mb-6">~/touch-block — legal</span>
+          <h1 className="h-display text-4xl sm:text-5xl text-ink mt-6 mb-4">
+            Privacy <span className="text-accent">Policy</span>
           </h1>
-          <p className="text-lg text-[var(--text-secondary)]">
-            Touch Block for Android
-          </p>
-          <p className="text-sm text-[var(--text-muted)] mt-2">
+          <p className="text-lg text-mute">Touch Block for Android</p>
+          <p className="font-mono text-xs text-faint mt-2">
             Last updated: {LAST_UPDATED}
           </p>
         </div>
 
-        <article
-          className="rounded-2xl border p-6 sm:p-10 backdrop-blur-xl"
-          style={{
-            background: "var(--glass-bg)",
-            borderColor: "var(--glass-border)",
-            boxShadow: "0 8px 32px var(--glass-shadow)",
-          }}
-        >
+        <article className="card p-6 sm:p-10">
           <Section title="Summary">
-            <p className="text-[var(--text-primary)] text-lg">
+            <p className="text-ink text-lg">
               Touch Block does not collect, store, transmit or share any
               personal data. The app has no analytics, no advertising, no
               accounts and no network connection of any kind.
@@ -115,10 +104,10 @@ function TouchBlockPrivacy(): React.ReactElement {
             <ul className="space-y-4 mt-4">
               {PERMISSIONS.map((permission) => (
                 <li key={permission.code}>
-                  <span className="font-semibold text-[var(--text-primary)]">
+                  <span className="font-semibold text-ink">
                     {permission.name}
                   </span>{" "}
-                  <code className="px-2 py-0.5 rounded text-sm bg-purple-500/10 border border-purple-500/30 text-purple-300">
+                  <code className="px-2 py-0.5 rounded-md text-xs font-mono bg-card border border-line text-accent">
                     {permission.code}
                   </code>
                   <p className="mt-1">{permission.reason}</p>
@@ -159,7 +148,7 @@ function TouchBlockPrivacy(): React.ReactElement {
               Questions about this policy can be sent to{" "}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="text-gradient font-medium underline underline-offset-4"
+                className="text-accent font-medium underline underline-offset-4"
               >
                 {CONTACT_EMAIL}
               </a>
@@ -171,7 +160,7 @@ function TouchBlockPrivacy(): React.ReactElement {
         <div className="text-center mt-10">
           <Link
             to="/"
-            className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white/5 hover:bg-purple-600 border border-white/10 hover:border-purple-500 text-[var(--text-primary)] font-medium transition-all duration-300"
+            className="btn btn-ghost"
           >
             Back to Home
           </Link>

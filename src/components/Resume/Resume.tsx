@@ -1,6 +1,7 @@
-import { AiOutlineDownload } from "react-icons/ai";
-import { FaBriefcase, FaGraduationCap, FaCertificate, FaAward } from "react-icons/fa";
-import pdfUrl from "../../Assets/Arafat_Kamal_CV.pdf";
+import { FiDownload } from "react-icons/fi";
+import Reveal from "@/components/ui/Reveal.tsx";
+import SectionHeader from "@/components/ui/Section.tsx";
+import { profile } from "@/data/profile.ts";
 
 // Resume Data Interfaces
 interface Experience {
@@ -25,7 +26,7 @@ interface Cert {
 
 export default function Resume() {
   // Professional Summary from CV
-  const summary = "Full-Stack Software Engineer with 5+ years of experience building scalable, maintainable web and mobile solutions using Laravel, Vue, React, Node.js, and Flutter. Successfully delivered 45+ projects, including ERP, POS, E-Commerce, SaaS, and Diagnostic Management platforms. Passionate about clean code, modular architecture, and solving real-world business challenges through modern technologies. Ships production features using agentic AI workflows (Claude Code, Codex, MCP-based tool orchestration) alongside traditional development—achieving up to 3x delivery velocity on complex features—and integrates LLM APIs (OpenAI, Gemini) directly into products for intelligent automation.";
+  const summary = "Full-Stack Software Engineer with 5+ years of experience building scalable, maintainable web and mobile solutions using Laravel, React, Vue, Node.js, Next.js, and Flutter. Shipped 60+ projects across ERP, POS, E-Commerce, SaaS, and Diagnostic Management platforms. Architecting Softzino's multi-tenant enterprise resource platform — POS, HRMS, healthcare, accounting and petty cash in one ecosystem with database-per-tenant architecture, centralized billing and OAuth2/OIDC single sign-on. Passionate about clean code, modular architecture, and solving real-world business challenges. Ships production features using agentic AI workflows (Claude Code, Codex, MCP-based tool orchestration) alongside traditional development — achieving up to 3x delivery velocity on complex features — and integrates LLM APIs (OpenAI, Gemini) directly into products for intelligent automation.";
 
   const experiences: Experience[] = [
     {
@@ -33,7 +34,8 @@ export default function Resume() {
       company: "Softzino Technologies",
       date: "June 2023 – Present",
       desc: [
-        "Lead developer on Hishabi—a multi-tenant inventory & POS platform (Laravel, Vue 3, Inertia.js, TypeScript, PostgreSQL) serving ~10 active tenant businesses with real-time reporting, REST API integrations, and a growing partner ecosystem.",
+        "Primary engineer for Softzino Enterprise Resource Ecosystem — a unified multi-tenant platform (Laravel, React 19, Inertia.js, TypeScript, PostgreSQL, Redis) incorporating OpenID Connect SSO and central billing to connect Hishabi, HRMS, Jibon Sheba, Petty Cash and Accounting; directed console-product integrations, workspace provisioning workflows, subscription lifecycles, and event-driven microservices architecture migration paths.",
+        "Lead developer on Hishabi—a multi-tenant inventory & POS platform (Laravel, Vue 3, Inertia.js, TypeScript, PostgreSQL, Redis, Typesense) serving ~10 active tenant businesses; engineered core transactional modules including B2B multi-tier pricing, tax calculation, financial ledgers, system activity logging, and recurring subscriptions with authentication through OIDC SSO.",
         "Founding developer of Jibon Sheba—a diagnostic management platform; led Phase 1 end-to-end from architecture through production launch (role-based access control, lab test tracking, automated workflows, patient management) before transitioning ownership to a dedicated team to focus on Hishabi.",
         "Modernized Garage Inventory, a legacy multi-tenant codebase—refactored messy patterns into clean, maintainable modules and applied performance optimizations while preserving backward compatibility for existing tenants.",
         "Maintained 90%+ backend test coverage using PHPUnit and Pest, and established Vitest-based frontend testing patterns for the Vue 3/Inertia.js stack—including mocking strategies for Inertia, Ziggy, CASL, and internal design system components.",
@@ -77,193 +79,203 @@ export default function Resume() {
 
   const achievements: Cert[] = [
     {
-      name: "Honorable Mention",
-      issuer: "SUST CSE Carnival Programming Contest",
-      date: "Programming"
-    },
-    {
-      name: "2nd Place",
-      issuer: "SEC ICT Fest",
-      date: "Competition"
+      name: "2nd Position",
+      issuer: "SEC ICT Fest — Programming Contest",
+      date: "2017"
     },
     {
       name: "Top 10",
-      issuer: "SUST Techfest Hackathon",
-      date: "Hackathon"
+      issuer: "SUST Techfest — Hackathon",
+      date: "2019"
+    },
+    {
+      name: "Honorable Mention",
+      issuer: "SUST CSE Carnival — Programming Contest",
+      date: "2015"
     },
     {
       name: "Competitive Programming",
-      issuer: "Solved 100+ problems on UVA; Codechef rating: 1506",
+      issuer: "UVA 100+ solved · CodeChef rating 1506 · Codeforces · HackerRank 3-star (Problem Solving & SQL)",
       date: "Continuous"
     }
   ];
 
+  const certifications: Cert[] = [
+    { name: "Microservices Architecture — The Complete Guide", issuer: "Udemy", date: "2026" },
+    { name: "AWS Cloud Foundations", issuer: "AWS Training", date: "2025" },
+    { name: "Docker for the Absolute Beginner — Hands-On DevOps", issuer: "Udemy", date: "2026" },
+  ];
+
+  const awards: Cert[] = [
+    { name: "Softzino Excellence Award 2025", issuer: "Resilient Leadership", date: "2025" },
+    { name: "Softzino Excellence Award 2024", issuer: "Promising Star", date: "2024" },
+  ];
+
   const skills = [
     "PHP", "JavaScript", "TypeScript", "Dart", "Java", "C++",
-    "Laravel", "Node.js", "Express", "Vue.js", "React", "Next.js", "Flutter",
-    "Tailwind CSS", "Bootstrap", "MUI",
-    "MySQL", "PostgreSQL", "Firebase", "MongoDB",
-    "Git", "Docker", "AWS", "REST APIs", "CI/CD", "OneSignal",
-    "MCP", "RAG"
+    "Laravel", "Node.js", "Express", "NestJS (learning)", "Vue", "React", "Next.js", "Inertia.js", "Flutter",
+    "Tailwind CSS", "MUI", "Ant Design", "Shadcn",
+    "PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "Typesense",
+    "OAuth2", "OIDC / SSO", "JWT", "REST APIs", "GraphQL", "WebSocket", "WebRTC", "Pusher", "OneSignal",
+    "Docker", "AWS", "Nginx", "CI/CD", "GitHub Actions",
+    "PHPUnit", "Pest", "Vitest", "Playwright", "TDD",
+    "LLM APIs (OpenAI / Gemini)", "Claude Code · Codex · MCP",
   ];
 
   return (
-    <section className="min-h-screen relative py-20 overflow-hidden">
-        {/* Background Gradients */}
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-            <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-900/20 rounded-full blur-[120px]"></div>
-            <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-900/20 rounded-full blur-[120px]"></div>
-        </div>
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
-        {/* Header Section */}
-        <div className="text-center mb-16">
-          <div className="inline-block p-1 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 mb-4">
-              <div className="bg-slate-900 rounded-full px-6 py-2">
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 font-semibold uppercase tracking-wider text-sm">
-                      Career Path
-                  </span>
-              </div>
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
-            Professional <strong className="text-gradient">Resume</strong>
+    <div className="pt-36 sm:pt-44">
+      <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
+        {/* Header */}
+        <Reveal>
+          <span className="kicker">~/resume</span>
+          <h1 className="h-display text-4xl sm:text-6xl lg:text-7xl text-ink mt-7">
+            Career path<span className="text-accent">.</span>
           </h1>
-          <p className="text-xl text-slate-300 max-w-3xl mx-auto mb-8">
+          <p className="mt-6 text-mute text-base sm:text-lg leading-relaxed max-w-3xl">
             {summary}
           </p>
-          
           <a
-            href={pdfUrl}
+            href={profile.cvUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300 transform hover:-translate-y-1"
+            className="btn btn-solid mt-8"
           >
-            <AiOutlineDownload className="text-xl" />
-            <span>Download CV</span>
+            <FiDownload className="text-base" /> Download CV
           </a>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Left Column - Work Experience (7 cols) */}
-          <div className="lg:col-span-7 space-y-8">
-            <div className="flex items-center space-x-4 mb-6">
-              <div className="p-3 bg-purple-900/30 rounded-lg border border-purple-500/30">
-                <FaBriefcase className="text-2xl text-purple-400" />
-              </div>
-              <h2 className="text-3xl font-bold text-white">Work Experience</h2>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-16">
+          {/* Work Experience (7 cols) */}
+          <div className="lg:col-span-7">
+            <SectionHeader kicker="// experience" title="Work." className="mb-8" />
 
-            <div className="relative border-l-2 border-purple-900/50 pl-8 ml-4 space-y-12">
+            <ol className="relative space-y-6 before:absolute before:left-[7px] before:top-3 before:bottom-3 before:w-px before:bg-line">
               {experiences.map((exp, index) => (
-                <div key={index} className="relative group">
-                  {/* Timeline Dot */}
-                  <div className="absolute -left-[41px] top-0 w-5 h-5 rounded-full bg-purple-900 border-4 border-slate-900 group-hover:border-purple-500 group-hover:bg-purple-400 transition-all duration-300"></div>
-                  
-                  {/* Card */}
-                  <div className="bg-slate-900/40 backdrop-blur-xl border border-white/10 rounded-2xl p-6 hover:border-purple-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-purple-900/10 group-hover:-translate-y-1">
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between mb-4">
-                      <div>
-                        <h3 className="text-xl font-bold text-white group-hover:text-purple-400 transition-colors">{exp.role}</h3>
-                        <h4 className="text-lg text-slate-300">{exp.company}</h4>
+                <li key={index} className="relative pl-10">
+                  <span className="absolute left-0 top-9 w-[15px] h-[15px] rounded-full border-2 border-accent bg-bg" />
+                  <Reveal delay={index * 80}>
+                    <div className="card p-6 sm:p-8">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
+                        <div>
+                          <h3 className="font-display text-xl font-semibold text-ink">{exp.role}</h3>
+                          <h4 className="text-mute mt-0.5">{exp.company}</h4>
+                        </div>
+                        <span className="chip self-start">{exp.date}</span>
                       </div>
-                      <span className="mt-2 sm:mt-0 px-3 py-1 bg-purple-900/30 border border-purple-500/20 rounded-full text-purple-300 text-sm font-medium whitespace-nowrap">
-                        {exp.date}
-                      </span>
+                      <ul className="space-y-2.5">
+                        {exp.desc.map((item, i) => (
+                          <li key={i} className="flex items-start text-sm text-mute leading-relaxed">
+                            <span className="mr-3 mt-2 w-1 h-1 bg-accent rounded-full shrink-0" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <ul className="space-y-2">
-                      {exp.desc.map((item, i) => (
-                        <li key={i} className="flex items-start text-slate-400 text-sm leading-relaxed">
-                          <span className="mr-2 mt-1.5 w-1.5 h-1.5 bg-purple-500 rounded-full flex-shrink-0"></span>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+                  </Reveal>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
 
-          {/* Right Column - Education & Skills (5 cols) */}
+          {/* Education / Skills / Achievements (5 cols) */}
           <div className="lg:col-span-5 space-y-12">
-            
-            {/* Education Section */}
+            {/* Education */}
             <div>
-              <div className="flex items-center space-x-4 mb-6">
-                <div className="p-3 bg-pink-900/30 rounded-lg border border-pink-500/30">
-                  <FaGraduationCap className="text-2xl text-pink-400" />
-                </div>
-                <h2 className="text-3xl font-bold text-white">Education</h2>
-              </div>
-
-              <div className="space-y-6">
-                {educations.map((edu, index) => (
-                  <div key={index} className="bg-slate-900/40 backdrop-blur-xl border border-white/10 rounded-2xl p-6 hover:border-pink-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-pink-900/10 group hover:-translate-y-1">
-                    <div className="flex justify-between items-start mb-2">
-                        <div>
-                            <h3 className="text-lg font-bold text-white group-hover:text-pink-400 transition-colors">{edu.degree}</h3>
-                            <p className="text-slate-300 text-sm">{edu.institution}</p>
-                        </div>
-                        <span className="text-xs font-medium text-pink-300 bg-pink-900/30 px-2 py-1 rounded border border-pink-500/20 whitespace-nowrap ml-2">
-                            {edu.date}
-                        </span>
-                    </div>
-                    {edu.desc && <p className="text-slate-400 text-sm mt-2">{edu.desc}</p>}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Skills Section */}
-            <div>
-              <div className="flex items-center space-x-4 mb-6">
-                <div className="p-3 bg-blue-900/30 rounded-lg border border-blue-500/30">
-                  <FaCertificate className="text-2xl text-blue-400" />
-                </div>
-                <h2 className="text-3xl font-bold text-white">Skills</h2>
-              </div>
-
-              <div className="bg-slate-900/40 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-                <div className="flex flex-wrap gap-2">
-                  {skills.map((skill, index) => (
-                    <span 
-                      key={index} 
-                      className="px-3 py-1.5 bg-slate-800/50 hover:bg-blue-900/30 border border-slate-700 hover:border-blue-500/30 rounded-lg text-slate-300 hover:text-blue-300 text-sm transition-all duration-300 cursor-default"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-             {/* Achievements Section */}
-             <div>
-              <div className="flex items-center space-x-4 mb-6">
-                <div className="p-3 bg-yellow-900/30 rounded-lg border border-yellow-500/30">
-                  <FaAward className="text-2xl text-yellow-400" />
-                </div>
-                <h2 className="text-3xl font-bold text-white">Achievements</h2>
-              </div>
-
+              <SectionHeader kicker="// education" title="Learned at." className="mb-8" />
               <div className="space-y-4">
-                {achievements.map((item, index) => (
-                  <div key={index} className="flex items-center p-4 bg-slate-900/40 backdrop-blur-xl border border-white/10 rounded-xl hover:border-yellow-500/30 transition-all duration-300 group">
-                     <div className="mr-4 text-yellow-500 group-hover:scale-110 transition-transform">
-                        <FaAward />
-                     </div>
-                     <div>
-                        <h4 className="text-white font-medium group-hover:text-yellow-400 transition-colors">{item.name}</h4>
-                        <p className="text-xs text-slate-400">{item.issuer} • {item.date}</p>
-                     </div>
-                  </div>
+                {educations.map((edu, index) => (
+                  <Reveal key={index} delay={index * 70}>
+                    <div className="card card-hover p-6">
+                      <div className="flex justify-between items-start gap-3">
+                        <div>
+                          <h3 className="font-display text-base font-semibold text-ink">{edu.degree}</h3>
+                          <p className="text-mute text-sm mt-1">{edu.institution}</p>
+                        </div>
+                        <span className="chip shrink-0">{edu.date}</span>
+                      </div>
+                      {edu.desc && <p className="text-faint text-sm mt-2">{edu.desc}</p>}
+                    </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
 
+            {/* Skills */}
+            <div>
+              <SectionHeader kicker="// skills" title="Works with." className="mb-8" />
+              <Reveal>
+                <div className="card p-6">
+                  <div className="flex flex-wrap gap-2">
+                    {skills.map((skill) => (
+                      <span key={skill} className="chip">{skill}</span>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+
+            {/* Achievements */}
+            <div>
+              <SectionHeader kicker="// achievements" title="Won some." className="mb-8" />
+              <div className="space-y-3">
+                {achievements.map((item, index) => (
+                  <Reveal key={index} delay={index * 70}>
+                    <div className="card card-hover p-5 flex items-center gap-4">
+                      <span className="font-mono text-accent text-sm">▸</span>
+                      <div>
+                        <h4 className="font-medium text-ink">{item.name}</h4>
+                        <p className="font-mono text-[0.7rem] text-faint mt-0.5">
+                          {item.issuer} • {item.date}
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+
+            {/* Certifications */}
+            <div>
+              <SectionHeader kicker="// certifications" title="Learned more." className="mb-8" />
+              <div className="space-y-3">
+                {certifications.map((item, index) => (
+                  <Reveal key={index} delay={index * 70}>
+                    <div className="card card-hover p-5 flex items-center gap-4">
+                      <span className="font-mono text-accent text-sm">▸</span>
+                      <div>
+                        <h4 className="font-medium text-ink">{item.name}</h4>
+                        <p className="font-mono text-[0.7rem] text-faint mt-0.5">
+                          {item.issuer} • {item.date}
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+
+            {/* Awards */}
+            <div>
+              <SectionHeader kicker="// awards" title="Recognized." className="mb-8" />
+              <div className="space-y-3">
+                {awards.map((item, index) => (
+                  <Reveal key={index} delay={index * 70}>
+                    <div className="card card-hover p-5 flex items-center gap-4">
+                      <span className="font-mono text-accent text-sm">★</span>
+                      <div>
+                        <h4 className="font-medium text-ink">{item.name}</h4>
+                        <p className="font-mono text-[0.7rem] text-faint mt-0.5">
+                          {item.issuer} • {item.date}
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

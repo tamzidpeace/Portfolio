@@ -52,7 +52,8 @@ test('renders a blog post by slug', async () => {
     expect(screen.getByText('Welcome to My Blog')).toBeInTheDocument();
   });
   expect(screen.getByText('Hello World')).toBeInTheDocument();
-  expect(screen.getByText('This is a test post with')).toBeInTheDocument();
+  // Markdown splits inline `code` into separate nodes — match the paragraph
+  expect(screen.getByText(/This is a test post with/)).toBeInTheDocument();
 });
 
 test('shows not-found for unknown slug', async () => {
@@ -65,6 +66,6 @@ test('shows not-found for unknown slug', async () => {
   );
 
   await waitFor(() => {
-    expect(screen.getByText(/Post not found/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Post not found/i).length).toBeGreaterThan(0);
   });
 });

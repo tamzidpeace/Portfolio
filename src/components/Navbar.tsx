@@ -1,146 +1,161 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import {
-  AiOutlineHome,
-  AiOutlineFundProjectionScreen,
-  AiOutlineUser,
-} from "react-icons/ai";
-import { CgFileDocument } from "react-icons/cg";
-import { BsSun, BsMoonStars, BsPencil } from "react-icons/bs";
+import { AiFillGithub } from "react-icons/ai";
+import { BsSun, BsMoonStars } from "react-icons/bs";
+import { FiArrowUpRight } from "react-icons/fi";
 import { useUIStore } from "@/stores";
+import { profile } from "@/data/profile.ts";
 
-const NavbarTailwind: React.FC = () => {
+const navItems = [
+  { path: "/", label: "Home" },
+  { path: "/apps", label: "Apps" },
+  { path: "/blogs", label: "Writing" },
+  { path: "/about", label: "About" },
+  { path: "/resume", label: "Résumé" },
+];
+
+const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
   const { theme, toggleTheme } = useUIStore();
 
-  const handleToggle = useCallback(() => {
-    setIsMenuOpen(prev => !prev);
-  }, []);
+  const handleToggle = useCallback(() => setIsMenuOpen((prev) => !prev), []);
+  const closeMenu = useCallback(() => setIsMenuOpen(false), []);
 
-  const handleNavClick = useCallback(() => {
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMenuOpen]);
+
+  useEffect(() => {
     setIsMenuOpen(false);
-  }, []);
-
-  const navItems = [
-    { path: "/", icon: AiOutlineHome, label: "Home" },
-    { path: "/about", icon: AiOutlineUser, label: "About" },
-    { path: "/project", icon: AiOutlineFundProjectionScreen, label: "Projects" },
-    { path: "/resume", icon: CgFileDocument, label: "Resume" },
-    { path: "/blogs", icon: BsPencil, label: "Blogs" },
-  ];
+  }, [location.pathname]);
 
   const isActive = (path: string) => {
-    if (path === "/") {
-      return location.pathname === path;
-    }
+    if (path === "/") return location.pathname === "/";
     return location.pathname === path || location.pathname.startsWith(`${path}/`);
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 py-4 px-4">
-      <div className="container mx-auto max-w-7xl">
-        <div className="flex items-center justify-between">
-          {/* Logo/Brand */}
-          <Link 
-            to="/" 
-            className="flex items-center space-x-2 text-2xl font-bold text-gradient hover:opacity-80 transition-opacity z-10"
-            onClick={handleNavClick}
-          >
-            <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
-              <span className="text-white text-sm font-bold">P</span>
-            </div>
-            <span>Portfolio</span>
-          </Link>
+    <header className="fixed top-0 left-0 right-0 z-50">
+      <div className="bg-bg/80 backdrop-blur-xl border-b border-line">
+        <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
+          <div className="flex items-center justify-between h-16">
+            {/* Wordmark */}
+            <Link
+              to="/"
+              onClick={closeMenu}
+              className="font-display font-bold text-lg tracking-tight text-ink hover:text-accent transition-colors shrink-0"
+              aria-label="Home"
+            >
+              arafat<span className="text-accent">.</span>kamal
+            </Link>
 
-          {/* Desktop Navigation - Liquid Glass Pill */}
-          <div className="hidden md:flex items-center gap-4">
-            <div className="liquid-glass-nav">
+            {/* Desktop nav */}
+            <nav className="hidden md:flex items-center gap-7" aria-label="Primary">
               {navItems.map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`liquid-glass-nav-item ${isActive(item.path) ? 'active' : ''}`}
-                  onClick={handleNavClick}
+                  className={`font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] transition-colors ${
+                    isActive(item.path) ? "text-ink" : "text-faint hover:text-ink"
+                  }`}
                 >
-                  <span className="relative z-10">{item.label}</span>
+                  <span className={isActive(item.path) ? "text-accent" : ""}>/</span>
+                  {item.label}
                 </Link>
               ))}
-            </div>
-            
-            {/* Theme Toggle Button - Desktop */}
-            <button
-              onClick={toggleTheme}
-              className="theme-toggle-btn"
-              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            >
-              {theme === 'dark' ? (
-                <BsSun className="text-xl text-yellow-400" />
-              ) : (
-                <BsMoonStars className="text-xl text-purple-500" />
-              )}
-            </button>
-          </div>
+            </nav>
 
-          {/* Mobile: Theme Toggle + Menu Button */}
-          <div className="md:hidden flex items-center gap-3">
-            {/* Theme Toggle Button - Mobile */}
-            <button
-              onClick={toggleTheme}
-              className="theme-toggle-btn"
-              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            >
-              {theme === 'dark' ? (
-                <BsSun className="text-lg text-yellow-400" />
-              ) : (
-                <BsMoonStars className="text-lg text-purple-500" />
-              )}
-            </button>
-            
-            {/* Mobile menu button */}
-            <button
-              onClick={handleToggle}
-              className="p-2 rounded-lg text-slate-300 hover:text-white liquid-glass-button transition-all duration-300"
-              aria-label="Toggle menu"
-            >
-              <div className="w-6 h-6 flex flex-col justify-center items-center">
-                <span className={`block w-6 h-0.5 bg-current transition-all duration-300 ${
-                  isMenuOpen ? 'rotate-45 translate-y-1' : ''
-                }`}></span>
-                <span className={`block w-6 h-0.5 bg-current my-1 transition-all duration-300 ${
-                  isMenuOpen ? 'opacity-0' : ''
-                }`}></span>
-                <span className={`block w-6 h-0.5 bg-current transition-all duration-300 ${
-                  isMenuOpen ? '-rotate-45 -translate-y-1' : ''
-                }`}></span>
-              </div>
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation - Liquid Glass */}
-        <div className={`md:hidden transition-all duration-300 ease-in-out ${
-          isMenuOpen 
-            ? "max-h-96 opacity-100 mt-4" 
-            : "max-h-0 opacity-0 overflow-hidden"
-        }`}>
-          <div className="liquid-glass-mobile">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`liquid-glass-mobile-item ${isActive(item.path) ? 'active' : ''}`}
-                onClick={handleNavClick}
+            {/* Actions */}
+            <div className="flex items-center gap-2.5">
+              <a
+                href={profile.socials.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-line text-mute hover:text-ink hover:border-line-strong transition-colors"
               >
-                <item.icon className="text-lg" />
-                <span>{item.label}</span>
-              </Link>
-            ))}
+                <AiFillGithub className="text-lg" />
+              </a>
+
+              <button
+                onClick={toggleTheme}
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-line text-mute hover:text-ink hover:border-line-strong transition-colors cursor-pointer"
+                aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              >
+                {theme === "dark" ? (
+                  <BsSun className="text-sm" />
+                ) : (
+                  <BsMoonStars className="text-sm" />
+                )}
+              </button>
+
+              {/* Mobile menu button */}
+              <button
+                onClick={handleToggle}
+                className="md:hidden inline-flex flex-col items-center justify-center w-9 h-9 rounded-full border border-line cursor-pointer"
+                aria-label="Toggle menu"
+                aria-expanded={isMenuOpen}
+              >
+                <span
+                  className={`block w-4 h-px bg-ink transition-transform duration-300 ${
+                    isMenuOpen ? "rotate-45 translate-y-[3px]" : ""
+                  }`}
+                />
+                <span
+                  className={`block w-4 h-px bg-ink mt-[5px] transition-transform duration-300 ${
+                    isMenuOpen ? "-rotate-45 -translate-y-[3px]" : ""
+                  }`}
+                />
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </nav>
+
+      {/* Mobile overlay menu */}
+      {isMenuOpen && (
+        <div className="md:hidden fixed inset-0 top-16 bg-bg z-40 flex flex-col">
+          <nav className="flex flex-col px-6 pt-10 gap-2" aria-label="Mobile">
+            {navItems.map((item, i) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={closeMenu}
+                className={`group flex items-center justify-between py-4 border-b border-line ${
+                  isActive(item.path) ? "text-ink" : "text-mute"
+                }`}
+                style={{ animationDelay: `${i * 40}ms` }}
+              >
+                <span className="font-display text-3xl font-semibold tracking-tight">
+                  <span className="font-mono text-sm text-accent mr-3 align-middle">0{i + 1}</span>
+                  {item.label}
+                </span>
+                <FiArrowUpRight className="text-xl text-faint group-hover:text-accent transition-colors" />
+              </Link>
+            ))}
+          </nav>
+
+          <div className="mt-auto px-6 pb-10 flex items-center gap-4">
+            <a
+              href={profile.socials.github}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-ghost !py-2.5 !px-5"
+            >
+              <AiFillGithub /> GitHub
+            </a>
+            <a href={profile.socials.email} className="btn btn-ghost !py-2.5 !px-5">
+              Email
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
   );
 };
 
-export default NavbarTailwind;
+export default Navbar;
