@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import BlogList from "./BlogList.tsx";
 import Reveal from "@/components/ui/Reveal.tsx";
 import type { BlogPostMeta } from "@/types/blog";
+import usePageMeta from "@/hooks/usePageMeta.ts";
 
 const MANIFEST_URL = "/blogs/manifest.json";
 
@@ -11,6 +12,13 @@ function Blog(): React.ReactElement {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activeTag, setActiveTag] = useState<string | null>(null);
+
+  usePageMeta({
+    title: "Writing — engineering notes",
+    description:
+      "Articles on software engineering — PHP internals, developer tooling, and lessons from shipping production systems.",
+    path: "/blogs",
+  });
 
   useEffect(() => {
     let cancelled = false;

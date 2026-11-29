@@ -5,8 +5,14 @@ import Github from "./Github.tsx";
 import TechArsenal from "./TechArsenal.tsx";
 import Reveal from "@/components/ui/Reveal.tsx";
 import { profile } from "@/data/profile.ts";
+import usePageMeta from "@/hooks/usePageMeta.ts";
 
 function About(): React.ReactElement {
+  usePageMeta({
+    title: "About",
+    description: profile.intro,
+    path: "/about",
+  });
   return (
     <div className="pt-36 sm:pt-44">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">

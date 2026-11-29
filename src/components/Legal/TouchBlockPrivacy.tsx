@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import usePageMeta from "@/hooks/usePageMeta.ts";
 
 const LAST_UPDATED = "8 August 2026";
 const CONTACT_EMAIL = "tamjedpeace@gmail.com";
@@ -63,6 +64,12 @@ function Section({
 }
 
 function TouchBlockPrivacy(): React.ReactElement {
+  usePageMeta({
+    title: "Touch Block — Privacy Policy",
+    description:
+      "Privacy policy for the Touch Block Android app — no data collection, no analytics, no network access. Permission usage explained.",
+    path: "/touch-block/privacy",
+  });
   return (
     <section className="relative min-h-screen py-20">
       <div className="mx-auto w-full max-w-3xl px-5 sm:px-8 relative z-10 pt-16">

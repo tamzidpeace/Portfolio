@@ -5,8 +5,16 @@ import FeaturedApps from "./FeaturedApps.tsx";
 import HomeAbout from "./HomeAbout.tsx";
 import HomePosts from "./HomePosts.tsx";
 import HomeCTA from "./HomeCTA.tsx";
+import usePageMeta from "@/hooks/usePageMeta.ts";
+import { SITE_TITLE, SITE_DESCRIPTION } from "@/data/site.ts";
 
 const Home: React.FC = memo(() => {
+  usePageMeta({
+    title: SITE_TITLE,
+    fullTitle: true,
+    description: SITE_DESCRIPTION,
+    path: "/",
+  });
   return (
     <>
       <Hero />

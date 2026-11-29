@@ -20,6 +20,8 @@ import {
   kindMeta,
   type CatalogApp,
 } from "@/data/apps.ts";
+import usePageMeta from "@/hooks/usePageMeta.ts";
+import { SITE_URL, absoluteUrl } from "@/data/site.ts";
 
 function ActionLink({
   href,
@@ -65,7 +67,6 @@ function MetaRow({ label, value }: { label: string; value: React.ReactNode }) {
 function AppDetailView({ app }: { app: CatalogApp }): React.ReactElement {
   const status = statusMeta[app.status];
   const related = getRelatedApps(app.slug, 3);
-
   return (
     <div className="pt-32 sm:pt-40">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
@@ -254,6 +255,36 @@ function AppDetailView({ app }: { app: CatalogApp }): React.ReactElement {
 function AppDetail(): React.ReactElement {
   const { slug } = useParams<{ slug: string }>();
   const app = slug ? getApp(slug) : undefined;
+
+  usePageMeta(
+    app
+      ? {
+          title: `${app.name}${app.nativeName ? ` · ${app.nativeName}` : ""}`,
+          description: app.tagline,
+          path: `/apps/${app.slug}`,
+          // Social scrapers can't render SVG cards — fall back to the default PNG
+          image:
+            app.thumbnail && !app.thumbnail.endsWith(".svg")
+              ? app.thumbnail
+              : undefined,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: app.name,
+            applicationCategory: categoryMeta[app.category].label,
+            operatingSystem: app.platforms.join(", "),
+            description: app.description,
+            image: app.thumbnail ? absoluteUrl(app.thumbnail) : undefined,
+            url: absoluteUrl(`/apps/${app.slug}`),
+            author: { "@type": "Person", name: "Arafat Kamal", url: SITE_URL },
+          },
+        }
+      : {
+          title: "This app isn't in the catalog",
+          noindex: true,
+          path: slug ? `/apps/${slug}` : "/apps",
+        },
+  );
 
   if (!app) {
     return (

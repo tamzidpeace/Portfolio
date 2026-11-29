@@ -43,7 +43,7 @@ Alternatives considered (2026-11 research): Vercel Blob alone (files only, no re
 - **Thumbnails**: 16 projects use generated Builder-Console SVG tiles; replace with real screenshots/UI captures when available.
 - **Client repos 2020–2023 (tamzidpeace GitHub)**: `limadiweb`, `maway-school`, `autoofix-web`, `School-Management-System-IBM` are already in the catalog; remaining Genie-era work lived in client/org repos — mine those next if more should be listed.
 - **Blog**: one post live; add more (NestJS learning series is a natural first topic — learning in public doubles as documentation of Phase 2).
-- **SEO branch**: `feature/seo-enable` (PR #29) is parked — merge after the beta settles (sitemap, per-page meta, OG images).
+- **SEO — shipped 2026-11-29 on `feature/seo`** (old `feature/seo-enable` PR #29 closed — it targeted the v2 codebase): per-route meta via `usePageMeta`, canonical + OG/Twitter tags, JSON-LD (Person, WebSite, SoftwareApplication, BlogPosting), `robots.txt`, generated `sitemap.xml` (prebuild), real favicon + 1200×630 OG image, `vercel.json` security/cache headers, noindex on soft-404 states. **Remaining SEO decision:** full prerendering (static HTML per route for non-JS social crawlers) — defer to Phase 2, where the dynamic backend changes the data layer anyway.
 
 ## Backlog — engineering
 

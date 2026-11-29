@@ -9,6 +9,7 @@ import {
   type AppCategory,
   type AppKind,
 } from "@/data/apps.ts";
+import usePageMeta from "@/hooks/usePageMeta.ts";
 
 type Filter = AppCategory | "all";
 type KindFilter = AppKind | "all";
@@ -25,6 +26,12 @@ function AppsIndex(): React.ReactElement {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [kind, setKind] = useState<KindFilter>("all");
+
+  usePageMeta({
+    title: "The catalog — apps & client projects",
+    description: `${catalogStats.shipped} shipped projects — ${catalogStats.personal} open-source apps and ${catalogStats.professional} professional client builds by Arafat Kamal. Overviews, tech stacks and highlights for each.`,
+    path: "/apps",
+  });
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
