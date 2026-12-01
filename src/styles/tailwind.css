@@ -491,3 +491,103 @@ html.light {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.8); opacity: 0.4; }
 }
+
+/* ---------------- CS Evolution 3D Footer Stage ---------------- */
+
+.cs-dot-grid {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.cs-stage-3d {
+  perspective: 1100px;
+}
+
+.cs-tilt-plane {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.cs-turing-deck {
+  transform: perspective(700px) rotateX(28deg) rotateZ(-4deg);
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-gear-cw {
+    animation: cs-spin-cw 14s linear infinite;
+  }
+  .cs-gear-ccw {
+    animation: cs-spin-ccw 9.33s linear infinite;
+  }
+  .cs-card-feed {
+    animation: cs-slide-x 6s linear infinite;
+  }
+  .cs-tape-strip {
+    animation: cs-tape-glide 7s ease-in-out infinite alternate;
+  }
+  .cs-signal-flow {
+    animation: cs-dash-flow 1.8s linear infinite;
+  }
+  .cs-pulse-soft {
+    animation: cs-soft-pulse 2.2s ease-in-out infinite;
+  }
+  .cs-tensor-cell {
+    animation: cs-tensor-glow 2.4s ease-in-out infinite alternate;
+  }
+  .cs-story-enter {
+    animation: cs-fade-lift 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.cs-paused .cs-gear-cw,
+.cs-paused .cs-gear-ccw,
+.cs-paused .cs-card-feed,
+.cs-paused .cs-tape-strip,
+.cs-paused .cs-signal-flow,
+.cs-paused .cs-pulse-soft,
+.cs-paused .cs-tensor-cell {
+  animation-play-state: paused !important;
+}
+
+@keyframes cs-spin-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cs-spin-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes cs-slide-x {
+  from { transform: translateX(-24px); }
+  to { transform: translateX(24px); }
+}
+
+@keyframes cs-tape-glide {
+  from { transform: translateX(-34px); }
+  to { transform: translateX(6px); }
+}
+
+@keyframes cs-dash-flow {
+  from { stroke-dashoffset: 48; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes cs-soft-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes cs-tensor-glow {
+  from { transform: scale(0.9); filter: brightness(0.85); }
+  to { transform: scale(1.04); filter: brightness(1.25); }
+}
+
+@keyframes cs-fade-lift {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
