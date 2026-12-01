@@ -945,6 +945,7 @@ const HeroStage3D: React.FC<HeroStage3DProps> = ({
           id="hero-stage-viewport"
           role="tabpanel"
           aria-labelledby={`hero-domain-tab-${activeDomain.id}`}
+          data-cursor="orbit"
           className="relative h-[290px] sm:h-[380px] lg:h-[410px] w-full overflow-hidden cursor-grab active:cursor-grabbing touch-none"
         >
           {/* Subtle X / Y / Z Axis Hairlines behind 3D Rig */}

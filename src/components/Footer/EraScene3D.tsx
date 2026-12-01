@@ -266,6 +266,7 @@ const EraScene3D: React.FC<EraScene3DProps> = React.memo(
         ref={stageRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
+        data-cursor="orbit"
         className={`cs-stage-3d min-w-0 relative h-[260px] sm:h-[300px] w-full overflow-hidden rounded-2xl border border-line bg-bg/90 ${pausedClass}`}
         style={
           {
