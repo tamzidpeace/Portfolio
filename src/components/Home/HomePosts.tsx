@@ -61,6 +61,8 @@ function HomePosts(): React.ReactElement {
               <Reveal key={post.slug} delay={i * 80}>
                 <Link
                   to={`/blogs/${post.slug.toLowerCase()}`}
+                  data-cursor="inspect"
+                  data-cursor-label="READ ↗"
                   className="group flex items-center gap-5 sm:gap-8 py-6 border-b border-line hover:border-line-strong transition-colors"
                 >
                   <span className="font-mono text-[0.7rem] text-faint w-20 sm:w-24 shrink-0">

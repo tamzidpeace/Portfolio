@@ -173,7 +173,9 @@ function BlogPost(): React.ReactElement {
             </header>
 
             {/* Markdown content */}
-            <BlogMarkdown content={content} />
+            <div data-cursor="prose">
+              <BlogMarkdown content={content} />
+            </div>
 
             {/* Footer nav */}
             <div className="mt-16 pt-8 border-t border-line flex flex-wrap items-center justify-between gap-4">

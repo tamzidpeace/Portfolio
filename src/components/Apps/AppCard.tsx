@@ -17,6 +17,8 @@ function AppCard({ app, index }: AppCardProps): React.ReactElement {
   return (
     <Link
       to={`/apps/${app.slug}`}
+      data-cursor="inspect"
+      data-cursor-label="VIEW ↗"
       className="card card-hover group flex flex-col overflow-hidden p-6 sm:p-7 h-full"
       aria-label={`${app.name} — ${app.tagline}`}
     >

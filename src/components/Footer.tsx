@@ -225,7 +225,10 @@ function FooterTerminal({
           : "text-mute";
 
   return (
-    <div className="card overflow-hidden !rounded-2xl">
+    <div
+      data-cursor="terminal"
+      className="card overflow-hidden !rounded-2xl"
+    >
       {/* Title bar */}
       <div className="flex items-center gap-1.5 px-4 py-3 border-b border-line bg-raise">
         <span className="w-2.5 h-2.5 rounded-full bg-warn/70" />

@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar.tsx";
 import Footer from "@/components/Footer.tsx";
 import ScrollToTop from "@/components/ScrollToTop.tsx";
 import ErrorBoundary from "@/components/ErrorBoundary.tsx";
+import DevCursor from "@/components/ui/DevCursor.tsx";
 import { useUIStore } from "@/stores";
 import "@/styles/tailwind.css";
 
@@ -57,6 +58,7 @@ function App() {
     <ErrorBoundary>
       <Router>
         <Analytics />
+        <DevCursor />
         <Preloader load={load} />
         <div className="App flex min-h-screen flex-col" id={load ? "no-scroll" : "scroll"}>
           <Navbar />
