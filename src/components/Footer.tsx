@@ -336,11 +336,13 @@ const Footer: React.FC = React.memo(() => {
         </div>
 
         {/* Act 2: Interactive 3D Evolution of Computer Science Storytelling */}
-        <EvolutionTimeline
-          activeIndex={activeEraIndex}
-          onSelectIndex={setActiveEraIndex}
-          onInspectInShell={handleInspectInShell}
-        />
+        <div id="cs-evolution-stage" className="scroll-mt-24">
+          <EvolutionTimeline
+            activeIndex={activeEraIndex}
+            onSelectIndex={setActiveEraIndex}
+            onInspectInShell={handleInspectInShell}
+          />
+        </div>
 
         {/* Act 3: Terminal + link columns */}
         <div className="grid lg:grid-cols-[1.15fr_1fr] gap-10 py-12 border-b border-line">
