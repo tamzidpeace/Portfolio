@@ -156,7 +156,7 @@ function FooterTerminal({
       case "contact":
         out.push(
           { kind: "out", text: "github     github.com/tamzidpeace" },
-          { kind: "out", text: "linkedin   in/arafat-kamal-8a7184194" },
+          { kind: "out", text: "linkedin   in/arafat-kamal-3637b4122" },
           { kind: "out", text: "x          @arafat_kamal_" },
           { kind: "ok", text: "email      tamjedpeace@gmail.com" },
         );
@@ -164,7 +164,7 @@ function FooterTerminal({
       case "stack":
         out.push({
           kind: "out",
-          text: "laravel · react · vue · flutter · node · rust — plus claude code & mcp",
+          text: "node.js · nestjs · next.js · laravel · react · flutter · go · rust",
         });
         break;
       case "date":

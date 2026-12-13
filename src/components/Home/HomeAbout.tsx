@@ -16,7 +16,7 @@ function HomeAbout(): React.ReactElement {
             <div className="card p-7 sm:p-9 h-full flex flex-col">
               <span className="kicker mb-5">// who — about</span>
               <p className="text-ink text-lg sm:text-xl leading-relaxed font-light">
-                Full-stack engineer with <span className="text-accent font-medium">5+ years</span> of shipped
+                Full-stack engineer with <span className="text-accent font-medium">6+ years</span> of shipped
                 products — ERP, POS, SaaS, diagnostics. Now building a catalog of free,
                 open-source tools that <span className="text-accent font-medium">respect people</span>:
                 no ads, no tracking, no nonsense.

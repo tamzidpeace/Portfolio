@@ -112,7 +112,7 @@ export const personJsonLd = (): Record<string, unknown> => ({
   jobTitle: "Software Engineer",
   sameAs: [
     "https://github.com/tamzidpeace",
-    "https://www.linkedin.com/in/arafat-kamal-8a7184194/",
+    "https://www.linkedin.com/in/arafat-kamal-3637b4122/",
     "https://twitter.com/arafat_kamal_",
   ],
 });

@@ -29,20 +29,30 @@ export default function Resume() {
   usePageMeta({
     title: "Résumé",
     description:
-      "Full-Stack Software Engineer — 5+ years, 60+ shipped projects. Softzino Technologies (multi-tenant ERP ecosystem, OIDC SSO, billing). SUST CSE graduate.",
+      "Full-Stack Software Engineer — 6+ years, 60+ shipped projects. Software Engineer at NeosCoder (Akij Venture Group); formerly Team Lead at Softzino Technologies. SUST CSE graduate.",
     path: "/resume",
   });
   // Professional Summary from CV
-  const summary = "Full-Stack Software Engineer with 5+ years of experience building scalable, maintainable web and mobile solutions using Laravel, React, Vue, Node.js, Next.js, and Flutter. Shipped 60+ projects across ERP, POS, E-Commerce, SaaS, and Diagnostic Management platforms. Architecting Softzino's multi-tenant enterprise resource platform — POS, HRMS, healthcare, accounting and petty cash in one ecosystem with database-per-tenant architecture, centralized billing and OAuth2/OIDC single sign-on. Passionate about clean code, modular architecture, and solving real-world business challenges. Ships production features using agentic AI workflows (Claude Code, Codex, MCP-based tool orchestration) alongside traditional development — achieving up to 3x delivery velocity on complex features — and integrates LLM APIs (OpenAI, Gemini) directly into products for intelligent automation.";
+  const summary = "Full-Stack Software Engineer with 6+ years of experience building scalable, maintainable web and mobile solutions using Node.js, NestJS, Next.js, Laravel, React, Vue, and Flutter. Currently working at NeosCoder (Akij Venture Group) on microservices, ERP, e-Procurement, and enterprise internal and client software. Previously architected and led Softzino's multi-tenant enterprise resource platform — POS, HRMS, healthcare, accounting and petty cash in one ecosystem with database-per-tenant architecture, centralized billing and OAuth2/OIDC single sign-on. Passionate about clean code, modular architecture, and solving real-world business challenges. Ships production features using agentic AI workflows (Claude Code, Codex, MCP-based tool orchestration) alongside traditional development — achieving up to 3x delivery velocity on complex features — and integrates LLM APIs (OpenAI, Gemini) directly into products for intelligent automation.";
 
   const experiences: Experience[] = [
     {
-      role: "Software Engineer (Full-Stack Web)",
+      role: "Software Engineer (Assistant Manager)",
+      company: "NeosCoder (Akij Venture Group)",
+      date: "December 2026 – Present",
+      desc: [
+        "Building scalable backend services and full-stack web applications using Node.js, NestJS, and Next.js across Akij Venture Group's internal and client-facing software initiatives.",
+        "Developing microservices architecture, ERP systems, and e-Procurement platforms engineered for enterprise scale and maintainability.",
+        "Contributing across a polyglot engineering stack spanning Flutter mobile applications as well as .NET, Rust, and Go services.",
+      ],
+    },
+    {
+      role: "Software Engineer & Team Lead",
       company: "Softzino Technologies",
-      date: "June 2023 – Present",
+      date: "June 2023 – November 2026",
       desc: [
         "Primary engineer for Softzino Enterprise Resource Ecosystem — a unified multi-tenant platform (Laravel, React 19, Inertia.js, TypeScript, PostgreSQL, Redis) incorporating OpenID Connect SSO and central billing to connect Hishabi, HRMS, Jibon Sheba, Petty Cash and Accounting; directed console-product integrations, workspace provisioning workflows, subscription lifecycles, and event-driven microservices architecture migration paths.",
-        "Lead developer on Hishabi—a multi-tenant inventory & POS platform (Laravel, Vue 3, Inertia.js, TypeScript, PostgreSQL, Redis, Typesense) serving ~10 active tenant businesses; engineered core transactional modules including B2B multi-tier pricing, tax calculation, financial ledgers, system activity logging, and recurring subscriptions with authentication through OIDC SSO.",
+        "Team Lead (Jan 2025 – Nov 2026) and lead developer on Hishabi — a multi-tenant inventory & POS platform (Laravel, Vue 3, Inertia.js, TypeScript, PostgreSQL, Redis, Typesense) serving ~10 active tenant businesses; engineered core transactional modules including B2B multi-tier pricing, tax calculation, financial ledgers, system activity logging, and recurring subscriptions with authentication through OIDC SSO.",
         "Founding developer of Jibon Sheba—a diagnostic management platform; led Phase 1 end-to-end from architecture through production launch (role-based access control, lab test tracking, automated workflows, patient management) before transitioning ownership to a dedicated team to focus on Hishabi.",
         "Modernized Garage Inventory, a legacy multi-tenant codebase—refactored messy patterns into clean, maintainable modules and applied performance optimizations while preserving backward compatibility for existing tenants.",
         "Maintained 90%+ backend test coverage using PHPUnit and Pest, and established Vitest-based frontend testing patterns for the Vue 3/Inertia.js stack—including mocking strategies for Inertia, Ziggy, CASL, and internal design system components.",
@@ -119,8 +129,8 @@ export default function Resume() {
   ];
 
   const skills = [
-    "PHP", "JavaScript", "TypeScript", "Dart", "Java", "C++",
-    "Laravel", "Node.js", "Express", "NestJS (learning)", "Vue", "React", "Next.js", "Inertia.js", "Flutter",
+    "PHP", "JavaScript", "TypeScript", "Dart", "Rust", "Go", "C#", "Java", "C++",
+    "Laravel", "Node.js", "Express", "NestJS", ".NET", "Vue", "React", "Next.js", "Inertia.js", "Flutter",
     "Tailwind CSS", "MUI", "Ant Design", "Shadcn",
     "PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "Typesense",
     "OAuth2", "OIDC / SSO", "JWT", "REST APIs", "GraphQL", "WebSocket", "WebRTC", "Pusher", "OneSignal",
