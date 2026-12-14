@@ -16,10 +16,10 @@ function HomeAbout(): React.ReactElement {
             <div className="card p-7 sm:p-9 h-full flex flex-col">
               <span className="kicker mb-5">// who — about</span>
               <p className="text-ink text-lg sm:text-xl leading-relaxed font-light">
-                Full-stack engineer with <span className="text-accent font-medium">6+ years</span> of shipped
-                products — ERP, POS, SaaS, diagnostics. Now building a catalog of free,
-                open-source tools that <span className="text-accent font-medium">respect people</span>:
-                no ads, no tracking, no nonsense.
+                AI-first full-stack engineer shipping <span className="text-accent font-medium">enterprise &amp; open-source software</span>{" "}
+                since 2020 — PHP/Laravel, Node.js, NestJS, Next.js, React, Vue, and mobile. Guided by a simple
+                purpose: building ethical tools that <span className="text-accent font-medium">genuinely help people</span>,
+                for good in this world and the hereafter.
               </p>
               <div className="mt-auto pt-7 flex items-center justify-between flex-wrap gap-4">
                 <span className="inline-flex items-center gap-2 font-mono text-[0.72rem] text-faint">
@@ -59,7 +59,7 @@ function HomeAbout(): React.ReactElement {
             <div className="card p-7 sm:p-9 h-full">
               <span className="kicker mb-6">// daily drivers</span>
               <div className="flex flex-wrap gap-2">
-                {[...profile.stack.languages.slice(0, 4), ...profile.stack.frameworks.slice(0, 4), ...profile.stack.craft.slice(0, 3)].map(
+                {[...profile.stack.languages.slice(0, 4), ...profile.stack.frameworks.slice(0, 8), ...profile.stack.craft.slice(0, 3)].map(
                   (tech) => (
                     <span key={tech} className="chip">{tech}</span>
                   )

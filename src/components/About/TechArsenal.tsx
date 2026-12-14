@@ -16,7 +16,7 @@ function TechArsenal(): React.ReactElement {
       <SectionHeader
         kicker="~/stack"
         title="The arsenal."
-        description="Tools that ship the catalog and the client work — battle-tested on 45+ delivered projects."
+        description="Tools that ship the catalog and enterprise work — battle-tested in production."
       />
 
       <div className="grid sm:grid-cols-2 gap-5">
