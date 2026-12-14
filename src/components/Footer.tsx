@@ -100,7 +100,7 @@ function FooterTerminal({
         );
         break;
       case "whoami":
-        out.push({ kind: "ok", text: "arafat kamal — full-stack engineer @ softzino" });
+        out.push({ kind: "ok", text: "arafat kamal — ai-first software engineer @ neoscoder (akij venture group)" });
         break;
       case "evolve":
         CS_ERAS.forEach((e) => {
@@ -164,7 +164,7 @@ function FooterTerminal({
       case "stack":
         out.push({
           kind: "out",
-          text: "node.js · nestjs · next.js · laravel · react · flutter · go · rust",
+          text: "php · laravel · node.js · nestjs · next.js · react · vue · flutter · react native · .net · rust · go",
         });
         break;
       case "date":

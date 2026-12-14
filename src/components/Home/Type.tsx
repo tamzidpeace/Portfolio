@@ -13,10 +13,10 @@ const Type: React.FC = () => {
     <Typewriter
       options={{
         strings: [
-          "software engineer",
-          "open-source builder",
-          "full-stack: laravel · react · flutter",
-          "shipping software since 2020",
+          "ai-first software engineer",
+          "php · laravel · node.js · nestjs · next.js",
+          "open-source builder & problem solver",
+          "building beneficial software since 2020",
         ],
         autoStart: true,
         loop: true,

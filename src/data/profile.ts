@@ -6,18 +6,18 @@ export const profile = {
   handle: "tamzidpeace",
   firstName: "Arafat",
   roles: [
-    "Software Engineer",
-    "Open-Source Builder",
+    "AI-First Software Engineer",
     "Full-Stack Developer",
-    "Node.js · NestJS · Next.js · Laravel",
+    "PHP · Laravel · Node.js · NestJS · Next.js",
+    "Open-Source Builder & Problem Solver",
   ],
   headline: ["I build", "useful software", "for people."],
   intro:
-    "Full-stack engineer by day, open-source builder after hours. I've shipped ERP, POS, e-commerce and diagnostic platforms for clients in Denmark and the Middle East — and I build pragmatic tools of my own: clipboard managers, privacy scrubbers, AQI dashboards.",
+    "AI-first full-stack engineer and problem solver building enterprise platforms and open-source tools. Deep roots in PHP/Laravel, React, and Vue alongside Node.js, NestJS, Next.js, and mobile apps (Flutter, React Native, Native Android & iOS) — crafting beneficial software for people.",
   bio: [
-    "I'm Arafat Kamal — a full-stack software engineer with 6+ years of experience shipping scalable web and mobile products with Node.js, NestJS, Next.js, Laravel, Vue, React and Flutter. I've delivered 60+ projects across ERP, POS, e-commerce, SaaS, e-procurement and diagnostic platforms.",
-    "Beyond client work, I build open-source software: small, sharp tools that respect people — no ads, no tracking, no nonsense. Everything I ship lands in the catalog on this site.",
-    "I work with agentic AI workflows (Claude Code, Codex, MCP-orchestrated tooling) alongside traditional engineering — which is how one engineer can ship this much.",
+    "I'm Arafat Kamal — an AI-first full-stack software engineer and competitive problem solver (programming contests & hackathons) building scalable web, mobile, and enterprise systems since 2020. Most of my web career has been rooted in PHP, Laravel, React, and Vue, and today I work primarily with Node.js, NestJS, and Next.js alongside cross-stack work in Flutter, React Native, Native Android (Java), Native iOS, .NET, Rust, and Go.",
+    "I've shipped production systems for both local and international clients across ERP, e-Procurement, accounting, POS, e-commerce, management systems, Facebook-style social media platforms, fintech, fleet management, and diagnostics — while actively exploring AWS, microservices, and system design.",
+    "Beyond enterprise work, I build open-source software using agentic AI workflows (Claude Code, Codex, MCP) alongside traditional engineering. Guided by a simple purpose: building ethical, beneficial software that genuinely serves people — for good in this world and the hereafter.",
   ],
   email: "tamjedpeace@gmail.com",
   location: "Uttara, Dhaka",
@@ -31,20 +31,20 @@ export const profile = {
   },
   currentRole: "Software Engineer @ NeosCoder (Akij Venture Group)",
   stats: [
-    { value: "6+", label: "years engineering" },
-    { value: "60+", label: "projects delivered" },
+    { value: "2020", label: "shipping since" },
     { value: `${catalogStats.shipped}`, label: "apps in the catalog" },
+    { value: `${catalogStats.personal}`, label: "open-source tools" },
   ],
   ticker: [
-    "Node.js", "NestJS", "Next.js", "PHP", "Laravel", "TypeScript", "React", "Vue",
-    "Flutter", "Dart", "Rust", "Go", ".NET", "Tauri", "Svelte", "PostgreSQL",
-    "MySQL", "Docker", "AWS", "Redis", "Tailwind", "Claude Code", "MCP",
+    "PHP", "Laravel", "Node.js", "NestJS", "Next.js", "TypeScript", "React", "Vue",
+    "Flutter", "React Native", "Native Android (Java)", "Native iOS", "Rust", "Go", ".NET", "Tauri",
+    "PostgreSQL", "MySQL", "Docker", "AWS", "Microservices", "System Design", "Claude Code", "MCP",
   ],
   stack: {
-    languages: ["PHP", "TypeScript", "JavaScript", "Dart", "Rust", "Go", "C#", "Java", "C++", "SQL"],
-    frameworks: ["Node.js", "NestJS", "Next.js", "Laravel", "Vue 3", "React", "Express", "Flutter", ".NET", "Svelte", "Tauri"],
+    languages: ["PHP", "TypeScript", "JavaScript", "Java", "Dart", "Rust", "Go", "C#", "C++", "SQL"],
+    frameworks: ["Laravel", "Node.js", "NestJS", "Next.js", "React", "Vue 3", "Flutter", "React Native", "Native Android", "Native iOS", "Express", ".NET", "Svelte", "Tauri"],
     dataAndOps: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "Docker", "AWS", "VPS"],
-    craft: ["REST APIs", "Microservices", "Multi-tenancy", "Testing (Pest/Vitest)", "CI/CD", "Agentic AI · MCP", "LLM integration"],
+    craft: ["AI-First Engineering · MCP", "System Design", "Microservices", "Multi-tenancy", "REST APIs", "Problem Solving & Algorithms", "Testing (Pest/Vitest)", "CI/CD", "LLM integration"],
   },
   experience: [
     {
@@ -66,7 +66,7 @@ export const profile = {
       company: "Genie InfoTech",
       period: "Sep 2020 — May 2023",
       summary:
-        "Shipped 40+ web & mobile projects for international clients in Denmark and the Middle East — e-commerce, fleet management, diagnostics, fintech.",
+        "Shipped numerous web & mobile projects for local and international clients (Bangladesh, Denmark, Middle East) — e-commerce, accounting, management systems, fleet management, social media platforms, diagnostics, and fintech.",
     },
   ],
   education: {

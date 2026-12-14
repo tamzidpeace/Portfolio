@@ -29,11 +29,11 @@ export default function Resume() {
   usePageMeta({
     title: "Résumé",
     description:
-      "Full-Stack Software Engineer — 6+ years, 60+ shipped projects. Software Engineer at NeosCoder (Akij Venture Group); formerly Team Lead at Softzino Technologies. SUST CSE graduate.",
+      "AI-First Full-Stack Software Engineer at NeosCoder (Akij Venture Group); formerly Team Lead at Softzino Technologies. PHP/Laravel, Node.js, NestJS, Next.js, React, Vue, Flutter, React Native, Native Android & iOS. SUST CSE graduate.",
     path: "/resume",
   });
   // Professional Summary from CV
-  const summary = "Full-Stack Software Engineer with 6+ years of experience building scalable, maintainable web and mobile solutions using Node.js, NestJS, Next.js, Laravel, React, Vue, and Flutter. Currently working at NeosCoder (Akij Venture Group) on microservices, ERP, e-Procurement, and enterprise internal and client software. Previously architected and led Softzino's multi-tenant enterprise resource platform — POS, HRMS, healthcare, accounting and petty cash in one ecosystem with database-per-tenant architecture, centralized billing and OAuth2/OIDC single sign-on. Passionate about clean code, modular architecture, and solving real-world business challenges. Ships production features using agentic AI workflows (Claude Code, Codex, MCP-based tool orchestration) alongside traditional development — achieving up to 3x delivery velocity on complex features — and integrates LLM APIs (OpenAI, Gemini) directly into products for intelligent automation.";
+  const summary = "AI-First Full-Stack Software Engineer and competitive problem solver building scalable web, mobile, and enterprise systems since 2020. Deep roots in PHP/Laravel, React, and Vue alongside modern Node.js, NestJS, and Next.js, plus mobile engineering across Flutter, React Native, Native Android (Java), and Native iOS. Currently at NeosCoder (Akij Venture Group) working on microservices, ERP, e-Procurement, and enterprise software; previously Team Lead and primary architect of Softzino's multi-tenant ERP suite (POS, HRMS, healthcare, accounting, petty cash, OIDC SSO, centralized billing). Delivered solutions for local and international clients across e-commerce, accounting, management, social media, and diagnostics. Actively exploring AWS, microservices, and system design while shipping enterprise and open-source software with agentic AI workflows (Claude Code, Codex, MCP) and LLM APIs—driven by a purpose to build ethical, beneficial software that serves people.";
 
   const experiences: Experience[] = [
     {
@@ -65,7 +65,7 @@ export default function Resume() {
       company: "Genie InfoTech",
       date: "Sept 2020 – May 2023",
       desc: [
-        "Delivered 40+ full-stack web and mobile projects across diverse domains, including E-Commerce, fleet management, diagnostic systems, and social platforms.",
+        "Delivered numerous full-stack web and mobile projects for local and international clients across E-Commerce, accounting, management systems, fleet management, diagnostic systems, and Facebook-style social media platforms.",
         "Built cross-platform mobile applications (Android & iOS) using Flutter with Firebase, OneSignal push notifications, and real-time features.",
         "Developed REST APIs with Laravel and integrated third-party services, including payment gateways, WebSocket, WebRTC, and Pusher.",
         "Led end-to-end development for international clients in Denmark (Maway, Limadi, FE-Pay) and the Middle East (Qetaty)."
@@ -130,13 +130,14 @@ export default function Resume() {
 
   const skills = [
     "PHP", "JavaScript", "TypeScript", "Dart", "Rust", "Go", "C#", "Java", "C++",
-    "Laravel", "Node.js", "Express", "NestJS", ".NET", "Vue", "React", "Next.js", "Inertia.js", "Flutter",
+    "Laravel", "Node.js", "Express", "NestJS", ".NET", "Vue", "React", "Next.js", "Inertia.js",
+    "Flutter", "React Native", "Native Android (Java)", "Native iOS",
     "Tailwind CSS", "MUI", "Ant Design", "Shadcn",
     "PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "Typesense",
-    "OAuth2", "OIDC / SSO", "JWT", "REST APIs", "GraphQL", "WebSocket", "WebRTC", "Pusher", "OneSignal",
+    "Microservices", "System Design", "OAuth2", "OIDC / SSO", "JWT", "REST APIs", "GraphQL", "WebSocket", "WebRTC", "Pusher", "OneSignal",
     "Docker", "AWS", "Nginx", "CI/CD", "GitHub Actions",
     "PHPUnit", "Pest", "Vitest", "Playwright", "TDD",
-    "LLM APIs (OpenAI / Gemini)", "Claude Code · Codex · MCP",
+    "AI-First Engineering", "LLM APIs (OpenAI / Gemini)", "Claude Code · Codex · MCP",
   ];
 
   return (
