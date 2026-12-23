@@ -11,7 +11,7 @@
     "axios": "^1.20.0",
     "bootstrap": "^5.3.8",
     "highlight.js": "^11.11.1",
-    "npm-check-updates": "^19.1.2",
+    "npm-check-updates": "^23.1.0",
     "react": "^19.1.0",
     "react-bootstrap": "^2.10.10",
     "react-dom": "^19.1.0",
