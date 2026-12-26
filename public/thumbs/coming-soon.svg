@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b0c12"/>
+      <stop offset="100%" stop-color="#111420"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#46e08c" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#46e08c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#f0f0ec" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+  <rect width="1280" height="800" fill="url(#grid)"/>
+  <rect width="1280" height="800" fill="url(#glow)"/>
+  <!-- Minimal architectural browser frame -->
+  <rect x="260" y="190" width="760" height="420" rx="20" fill="#10121b" stroke="#f0f0ec" stroke-opacity="0.14" stroke-width="1.5"/>
+  <line x1="260" y1="242" x2="1020" y2="242" stroke="#f0f0ec" stroke-opacity="0.1" stroke-width="1"/>
+  <circle cx="294" cy="216" r="6" fill="#ffb224" fill-opacity="0.65"/>
+  <circle cx="316" cy="216" r="6" fill="#46e08c" fill-opacity="0.65"/>
+  <circle cx="338" cy="216" r="6" fill="#6ea8fe" fill-opacity="0.65"/>
+  <rect x="440" y="206" width="400" height="20" rx="10" fill="#f0f0ec" fill-opacity="0.05" stroke="#f0f0ec" stroke-opacity="0.08"/>
+  <!-- Corner brackets inside viewport -->
+  <path d="M 320 310 L 320 286 L 344 286" stroke="#46e08c" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 960 310 L 960 286 L 936 286" stroke="#46e08c" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 320 536 L 320 560 L 344 560" stroke="#46e08c" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 960 536 L 960 560 L 936 560" stroke="#46e08c" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+  <!-- Subtle binary markers -->
+  <text x="360" y="330" fill="#46e08c" fill-opacity="0.28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="4">01001101 · 01100001</text>
+  <text x="800" y="534" fill="#46e08c" fill-opacity="0.22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="4">00110010</text>
+  <!-- Center status badge & label -->
+  <rect x="520" y="366" width="240" height="32" rx="16" fill="#46e08c" fill-opacity="0.1" stroke="#46e08c" stroke-opacity="0.35"/>
+  <circle cx="546" cy="382" r="4" fill="#46e08c"/>
+  <text x="648" y="387" text-anchor="middle" fill="#46e08c" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" letter-spacing="2.4">PUBLIC SITE PLANNED</text>
+  <text x="640" y="446" text-anchor="middle" fill="#f0f0ec" fill-opacity="0.88" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600" letter-spacing="-0.4">Website Preview Coming Soon</text>
+  <text x="640" y="482" text-anchor="middle" fill="#a3a3ad" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">Source code &amp; releases available on GitHub</text>
+</svg>

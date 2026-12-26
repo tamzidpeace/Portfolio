@@ -4,8 +4,10 @@ export interface BlogPostMeta {
   date: string;
   excerpt: string;
   tags: string[];
-  file: string;
-  readingTime: string;
+  file?: string;
+  externalUrl?: string;
+  source?: string;
+  readingTime?: string;
 }
 
 export interface BlogPost extends BlogPostMeta {

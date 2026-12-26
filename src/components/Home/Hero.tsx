@@ -1,88 +1,20 @@
-import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
 import Type from "./Type.tsx";
-import HeroBackdropCanvas from "./HeroBackdropCanvas.tsx";
-import HeroStage3D from "./HeroStage3D.tsx";
-import { HERO_DOMAINS, HeroDomainId } from "./heroDomains.ts";
 import { profile } from "@/data/profile.ts";
-
-function prefersReducedMotion(): boolean {
-  if (
-    typeof window === "undefined" ||
-    typeof window.matchMedia !== "function"
-  ) {
-    return false;
-  }
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+import { catalogStats } from "@/data/apps.ts";
 
 function Hero(): React.ReactElement {
-  const pointerRef = useRef({ x: 0.5, y: 0.5, active: false });
-  const [reducedMotion, setReducedMotion] = useState<boolean>(
-    prefersReducedMotion,
-  );
-  const [isPlaying, setIsPlaying] = useState<boolean>(
-    () => !prefersReducedMotion(),
-  );
-  const [activeDomainId, setActiveDomainId] = useState<HeroDomainId>("web");
-
-  useEffect(() => {
-    if (
-      typeof window === "undefined" ||
-      typeof window.matchMedia !== "function"
-    ) {
-      return;
-    }
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = () => {
-      setReducedMotion(mq.matches);
-      if (mq.matches) {
-        setIsPlaying(false);
-      }
-    };
-    mq.addEventListener?.("change", onChange);
-    return () => mq.removeEventListener?.("change", onChange);
-  }, []);
-
-  const handlePointerMove = useCallback(
-    (e: React.PointerEvent<HTMLElement>) => {
-      const rect = e.currentTarget.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      pointerRef.current.x = (e.clientX - rect.left) / rect.width;
-      pointerRef.current.y = (e.clientY - rect.top) / rect.height;
-      pointerRef.current.active = true;
-    },
-    [],
-  );
-
-  const handlePointerLeave = useCallback(() => {
-    pointerRef.current.active = false;
-  }, []);
-
-  const handleTogglePlay = useCallback(() => {
-    setIsPlaying((prev) => !prev);
-  }, []);
-
   return (
-    <section
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-20"
-    >
-      {/* Ambient Blueprint Grid & Interactive Coordinate Lattice */}
+    <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
+      {/* Subtle Blueprint Grid & Top Accent Glow over the global Cosmic 0/1 Canvas */}
       <div
-        className="absolute inset-0 grid-lines pointer-events-none"
+        className="absolute inset-0 grid-lines pointer-events-none opacity-65"
         aria-hidden="true"
       />
       <div
         className="absolute inset-x-0 top-0 h-[520px] glow-accent pointer-events-none"
         aria-hidden="true"
-      />
-      <HeroBackdropCanvas
-        pointerRef={pointerRef}
-        paused={!isPlaying || reducedMotion}
-        reducedMotion={reducedMotion}
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 sm:px-8">
@@ -91,14 +23,14 @@ function Hero(): React.ReactElement {
           <div className="flex justify-center">
             <a
               href={profile.socials.email}
-              className="inline-flex items-center gap-2.5 rounded-full border border-line bg-raise/70 px-3.5 py-1.5 font-mono text-[0.7rem] tracking-[0.06em] text-mute hover:border-line-strong hover:text-ink transition-colors"
+              className="inline-flex items-center gap-2.5 rounded-full border border-line bg-raise/70 px-3.5 py-1.5 font-mono text-[0.7rem] tracking-[0.06em] text-mute hover:border-line-strong hover:text-ink transition-colors backdrop-blur-sm"
             >
               <span className="status-dot status-live" aria-hidden="true" />
               <span>Dhaka, BD · Open to collaborations</span>
             </a>
           </div>
 
-          <h1 className="h-display mx-auto mt-6 max-w-3xl text-[2.45rem] leading-[1.04] sm:text-6xl lg:text-[4.25rem] text-ink">
+          <h1 className="h-display mx-auto mt-6 max-w-3xl text-[2.45rem] leading-[1.04] sm:text-6xl lg:text-[4.35rem] text-ink">
             {profile.headline[0]}{" "}
             <span className="u-accent text-accent">{profile.headline[1]}</span>{" "}
             <br className="hidden sm:inline" />
@@ -117,12 +49,12 @@ function Hero(): React.ReactElement {
           </div>
 
           <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-mute">
-            Software engineer crafting resilient web systems, native tools, and
-            interactive experiences.
+            Full-stack &amp; mobile engineer shipping enterprise ERP, POS,
+            hospital, and delivery platforms alongside open-source tools.
           </p>
 
           {/* CTA Row */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link to="/apps" className="btn btn-solid">
               Explore apps <FiArrowRight className="text-base" />
             </Link>
@@ -135,19 +67,35 @@ function Hero(): React.ReactElement {
               <FiDownload className="text-base" /> Download CV
             </a>
           </div>
-        </header>
 
-        {/* Open Interactive 3D Stage */}
-        <div className="mt-8 sm:mt-10">
-          <HeroStage3D
-            domains={HERO_DOMAINS}
-            activeDomainId={activeDomainId}
-            onSelectDomain={setActiveDomainId}
-            isPlaying={isPlaying}
-            onTogglePlay={handleTogglePlay}
-            reducedMotion={reducedMotion}
-          />
-        </div>
+          {/* Crisp Signal Metrics Strip */}
+          <div className="mx-auto mt-10 grid max-w-2xl grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-card/65 py-4 backdrop-blur-md">
+            <div className="px-3">
+              <div className="font-display text-2xl sm:text-3xl font-semibold text-ink tabular-nums">
+                {catalogStats.professional}
+              </div>
+              <div className="mt-0.5 font-mono text-[0.62rem] sm:text-[0.68rem] uppercase tracking-[0.14em] text-faint">
+                Enterprise Systems
+              </div>
+            </div>
+            <div className="px-3">
+              <div className="font-display text-2xl sm:text-3xl font-semibold text-accent tabular-nums">
+                {catalogStats.personal}
+              </div>
+              <div className="mt-0.5 font-mono text-[0.62rem] sm:text-[0.68rem] uppercase tracking-[0.14em] text-faint">
+                Personal Products
+              </div>
+            </div>
+            <div className="px-3">
+              <div className="font-display text-2xl sm:text-3xl font-semibold text-ink tabular-nums">
+                {catalogStats.shipped}
+              </div>
+              <div className="mt-0.5 font-mono text-[0.62rem] sm:text-[0.68rem] uppercase tracking-[0.14em] text-faint">
+                Total Shipped
+              </div>
+            </div>
+          </div>
+        </header>
       </div>
     </section>
   );

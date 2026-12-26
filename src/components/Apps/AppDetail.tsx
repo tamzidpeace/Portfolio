@@ -99,7 +99,12 @@ function AppDetailView({ app }: { app: CatalogApp }): React.ReactElement {
               </span>
             )}
           </h1>
-          <p className="mt-5 text-mute text-lg sm:text-xl max-w-2xl leading-relaxed">
+          {app.role && (
+            <p className="mt-3 font-mono text-xs sm:text-sm text-accent">
+              {app.role}
+            </p>
+          )}
+          <p className="mt-4 text-mute text-lg sm:text-xl max-w-2xl leading-relaxed">
             {app.tagline}
           </p>
 
@@ -109,7 +114,7 @@ function AppDetailView({ app }: { app: CatalogApp }): React.ReactElement {
               <img
                 src={app.thumbnail}
                 alt={`${app.name} preview`}
-                className="h-56 sm:h-72 w-full object-cover"
+                className="aspect-[16/10] max-h-[460px] w-full object-cover object-top"
               />
             </div>
           )}
@@ -118,26 +123,26 @@ function AppDetailView({ app }: { app: CatalogApp }): React.ReactElement {
         {/* Action buttons — or an overview-only note when there's nothing to link */}
         <Reveal delay={160}>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            {/* Primary action: repo when open source, live site for client work */}
-            {app.links.repo ? (
-              <ActionLink href={app.links.repo} icon={<AiFillGithub className="text-base" />} primary>
-                GitHub repo
+            {/* Primary action: live public website when available, otherwise GitHub repo */}
+            {app.links.site ? (
+              <ActionLink href={app.links.site} icon={<FiExternalLink className="text-base" />} primary>
+                Visit website
               </ActionLink>
             ) : (
-              app.links.site && (
-                <ActionLink href={app.links.site} icon={<FiExternalLink className="text-base" />} primary>
-                  Visit site
+              app.links.repo && (
+                <ActionLink href={app.links.repo} icon={<AiFillGithub className="text-base" />} primary>
+                  GitHub repo
                 </ActionLink>
               )
+            )}
+            {app.links.repo && app.links.site && (
+              <ActionLink href={app.links.repo} icon={<AiFillGithub className="text-base" />}>
+                GitHub repo
+              </ActionLink>
             )}
             {app.links.download && (
               <ActionLink href={app.links.download} icon={<FiDownload className="text-base" />}>
                 Download
-              </ActionLink>
-            )}
-            {app.links.site && app.links.repo && (
-              <ActionLink href={app.links.site} icon={<FiExternalLink className="text-base" />}>
-                Live app
               </ActionLink>
             )}
             {app.links.docs && (
@@ -149,6 +154,11 @@ function AppDetailView({ app }: { app: CatalogApp }): React.ReactElement {
               <ActionLink href={app.links.privacy} icon={<FiShield className="text-base" />}>
                 Privacy
               </ActionLink>
+            )}
+            {app.needsPublicSite && (
+              <span className="chip inline-flex items-center gap-2 text-accent border-accent/35">
+                Public website coming soon
+              </span>
             )}
             {!app.links.repo && !app.links.site && (
               <span className="chip inline-flex items-center gap-2">

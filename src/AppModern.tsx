@@ -1,12 +1,13 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, lazy, Suspense, useCallback } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
-import Preloader from "@/components/Pre.tsx";
+import WelcomeIntro, { INTRO_STORAGE_KEY } from "@/components/Intro/WelcomeIntro.tsx";
 import Navbar from "@/components/Navbar.tsx";
 import Footer from "@/components/Footer.tsx";
 import ScrollToTop from "@/components/ScrollToTop.tsx";
 import ErrorBoundary from "@/components/ErrorBoundary.tsx";
 import DevCursor from "@/components/ui/DevCursor.tsx";
+import CosmicBinaryCanvas from "@/components/ui/CosmicBinaryCanvas.tsx";
 import { useUIStore } from "@/stores";
 import "@/styles/tailwind.css";
 
@@ -31,8 +32,17 @@ const RouteLoader: React.FC = () => (
   </div>
 );
 
+function shouldShowIntroInitially(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.sessionStorage.getItem(INTRO_STORAGE_KEY) !== "1";
+  } catch {
+    return true;
+  }
+}
+
 function App() {
-  const [load, setLoad] = useState(true);
+  const [introOpen, setIntroOpen] = useState<boolean>(shouldShowIntroInitially);
   const { setLoading, theme } = useUIStore();
 
   // Apply theme class to document root
@@ -43,24 +53,28 @@ function App() {
   }, [theme]);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoad(false);
-      setLoading(false);
-    }, 900);
+    setLoading(introOpen);
+  }, [introOpen, setLoading]);
 
-    return () => {
-      clearTimeout(timer);
-      setLoading(false);
-    };
+  useEffect(() => {
+    const handleReplay = () => setIntroOpen(true);
+    window.addEventListener("ca:replay-intro", handleReplay);
+    return () => window.removeEventListener("ca:replay-intro", handleReplay);
+  }, []);
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroOpen(false);
+    setLoading(false);
   }, [setLoading]);
 
   return (
     <ErrorBoundary>
       <Router>
         <Analytics />
+        <CosmicBinaryCanvas />
         <DevCursor />
-        <Preloader load={load} />
-        <div className="App flex min-h-screen flex-col" id={load ? "no-scroll" : "scroll"}>
+        <WelcomeIntro open={introOpen} onComplete={handleIntroComplete} />
+        <div className="App relative z-0 flex min-h-screen flex-col" id={introOpen ? "no-scroll" : "scroll"}>
           <Navbar />
           <ScrollToTop />
           <main className="flex-1">
@@ -68,6 +82,7 @@ function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/apps" element={<AppsIndex />} />
+                <Route path="/apps/hisheb" element={<Navigate to="/apps/tohobil" replace />} />
                 <Route path="/apps/:slug" element={<AppDetail />} />
                 <Route path="/project" element={<Navigate to="/apps" replace />} />
                 <Route path="/about" element={<About />} />

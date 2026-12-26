@@ -2,18 +2,17 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FiArrowUp } from "react-icons/fi";
 import { profile } from "@/data/profile.ts";
-import { catalogStats } from "@/data/apps.ts";
-import { CS_ERAS } from "@/data/csEvolution.ts";
+import { apps, catalogStats } from "@/data/apps.ts";
 import { useUIStore } from "@/stores";
-import EvolutionTimeline from "./Footer/EvolutionTimeline.tsx";
+import NokiaBounceGame from "./Footer/NokiaBounceGame.tsx";
 
 type Line = { kind: "in" | "out" | "ok" | "err"; text: string };
 
 const BOOT: Line[] = [
-  { kind: "ok", text: "footer-shell v3.1 — interactive. type `help` or `era ai`." },
+  { kind: "ok", text: "footer-shell v4.1 — interactive. type `help`, `bounce`, `intro`, or `apps`." },
   {
     kind: "out",
-    text: `${catalogStats.shipped} projects in the catalog · ${catalogStats.personal} personal · ${catalogStats.professional} professional`,
+    text: `${catalogStats.shipped} projects in the catalog · ${catalogStats.professional} professional · ${catalogStats.personal} personal`,
   },
 ];
 
@@ -33,26 +32,13 @@ const OPEN_TARGETS: Record<string, string> = {
   home: "/",
 };
 
-function findEraIndex(query: string): number {
-  const q = query.trim().toLowerCase();
-  if (!q) return -1;
-  return CS_ERAS.findIndex(
-    (e) =>
-      e.id === q ||
-      e.year.toLowerCase().includes(q) ||
-      e.shortLabel.toLowerCase().includes(q) ||
-      (q === "ai" && e.id === "agentic") ||
-      (q === "now" && e.id === "agentic"),
-  );
-}
-
 interface FooterTerminalProps {
-  onSelectEra: (index: number) => void;
+  onStartGame: () => void;
   shellEcho: Line | null;
 }
 
 function FooterTerminal({
-  onSelectEra,
+  onStartGame,
   shellEcho,
 }: FooterTerminalProps): React.ReactElement {
   const navigate = useNavigate();
@@ -89,8 +75,9 @@ function FooterTerminal({
       case "help":
         out.push(
           { kind: "out", text: "whoami        — who is this" },
-          { kind: "out", text: "era <year|id> — jump timeline (1843 · 1936 · 1947 · 1969 · 1991 · 2012 · ai)" },
-          { kind: "out", text: "evolve        — list all 7 cs eras" },
+          { kind: "out", text: "bounce / game — start & focus Nokia Bounce arcade" },
+          { kind: "out", text: "intro         — replay Salam & Tic-Tac-Toe welcome" },
+          { kind: "out", text: "apps          — list flagship enterprise & personal apps" },
           { kind: "out", text: "theme         — toggle dark / light mode" },
           { kind: "out", text: "ls            — list sections" },
           { kind: "out", text: "open <target> — apps · blogs · about · resume" },
@@ -100,34 +87,39 @@ function FooterTerminal({
         );
         break;
       case "whoami":
-        out.push({ kind: "ok", text: "arafat kamal — ai-first software engineer @ neoscoder (akij venture group)" });
-        break;
-      case "evolve":
-        CS_ERAS.forEach((e) => {
-          out.push({
-            kind: "out",
-            text: `${e.index} [${e.year.padEnd(8)}] ${e.id.padEnd(12)} — ${e.title}`,
-          });
+        out.push({
+          kind: "ok",
+          text: "arafat kamal — ai-first full-stack engineer @ neoscoder (akij venture group)",
         });
         break;
-      case "era": {
-        const arg = args.join(" ");
-        const idx = findEraIndex(arg);
-        if (idx >= 0) {
-          const targetEra = CS_ERAS[idx];
-          onSelectEra(idx);
-          out.push({
-            kind: "ok",
-            text: `→ [${targetEra.year}] ${targetEra.title} (${targetEra.pioneers})`,
-          });
-        } else {
-          out.push({
-            kind: "err",
-            text: `era: unknown '${arg || "?"}' — try 1843, 1936, 1947, 1969, 1991, 2012, or ai`,
-          });
-        }
+      case "game":
+      case "play":
+      case "bounce":
+      case "nokia":
+        onStartGame();
+        out.push({
+          kind: "ok",
+          text: "→ Nokia Bounce started & focused — use ←/→ (or A/D) to roll & Space/↑ to jump!",
+        });
         break;
-      }
+      case "intro":
+        window.dispatchEvent(new CustomEvent("ca:replay-intro"));
+        out.push({
+          kind: "ok",
+          text: "→ replaying Assalamu Alaikum & Tic-Tac-Toe welcome intro…",
+        });
+        break;
+      case "apps":
+        apps
+          .filter((a) => a.featured)
+          .slice(0, 8)
+          .forEach((a) => {
+            out.push({
+              kind: "out",
+              text: `[${a.kind === "professional" ? "ent" : "oss"}] ${a.slug.padEnd(18)} — ${a.name}`,
+            });
+          });
+        break;
       case "theme": {
         const nextTheme = theme === "dark" ? "light" : "dark";
         toggleTheme();
@@ -225,16 +217,15 @@ function FooterTerminal({
           : "text-mute";
 
   return (
-    <div
-      data-cursor="terminal"
-      className="card overflow-hidden !rounded-2xl"
-    >
+    <div data-cursor="terminal" className="card overflow-hidden !rounded-2xl">
       {/* Title bar */}
       <div className="flex items-center gap-1.5 px-4 py-3 border-b border-line bg-raise">
         <span className="w-2.5 h-2.5 rounded-full bg-warn/70" />
         <span className="w-2.5 h-2.5 rounded-full bg-accent/70" />
         <span className="w-2.5 h-2.5 rounded-full bg-info/70" />
-        <span className="ml-3 font-mono text-[0.68rem] text-faint">arafat@kamal — footer zsh</span>
+        <span className="ml-3 font-mono text-[0.68rem] text-faint">
+          arafat@kamal — footer zsh
+        </span>
       </div>
 
       {/* Output */}
@@ -248,8 +239,8 @@ function FooterTerminal({
           <p key={i} className={lineColor(l.kind)}>
             {l.kind === "in" ? (
               <>
-                <span className="text-accent">➜</span> <span className="text-ink">~</span>{" "}
-                {l.text}
+                <span className="text-accent">➜</span>{" "}
+                <span className="text-ink">~</span> {l.text}
               </>
             ) : (
               l.text
@@ -266,13 +257,15 @@ function FooterTerminal({
         }}
         className="flex items-center gap-2 border-t border-line px-4 py-3 bg-raise"
       >
-        <span className="font-mono text-[0.72rem] text-accent shrink-0">➜ ~</span>
+        <span className="font-mono text-[0.72rem] text-accent shrink-0">
+          ➜ ~
+        </span>
         <input
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={handleKeyDown}
           aria-label="Type a footer command — try help"
-          placeholder="type a command… (help, era ai, theme)"
+          placeholder="type a command… (help, bounce, intro, apps)"
           autoComplete="off"
           spellCheck={false}
           className="w-full bg-transparent font-mono text-[0.72rem] text-ink placeholder:text-faint focus:outline-none"
@@ -312,15 +305,17 @@ function useDhakaClock(): string {
 const Footer: React.FC = React.memo(() => {
   const currentYear = new Date().getFullYear();
   const clock = useDhakaClock();
-  const [activeEraIndex, setActiveEraIndex] = useState<number>(0);
+  const [gameResetSignal, setGameResetSignal] = useState(0);
   const [shellEcho, setShellEcho] = useState<Line | null>(null);
 
-  const handleInspectInShell = useCallback((eraId: string) => {
-    const era = CS_ERAS.find((e) => e.id === eraId);
-    if (!era) return;
+  const handleStartGame = useCallback(() => {
+    setGameResetSignal((s) => s + 1);
+  }, []);
+
+  const handleMilestone = useCallback((message: string) => {
     setShellEcho({
       kind: "ok",
-      text: `[${era.year}] ${era.title} → ${era.codeArtifact}`,
+      text: `[arcade] ${message}`,
     });
   }, []);
 
@@ -338,21 +333,17 @@ const Footer: React.FC = React.memo(() => {
           </div>
         </div>
 
-        {/* Act 2: Interactive 3D Evolution of Computer Science Storytelling */}
-        <div id="cs-evolution-stage" className="scroll-mt-24">
-          <EvolutionTimeline
-            activeIndex={activeEraIndex}
-            onSelectIndex={setActiveEraIndex}
-            onInspectInShell={handleInspectInShell}
+        {/* Act 2: Playable Footer Arcade — Nokia Bounce Classic */}
+        <div id="footer-arcade" className="scroll-mt-24 pb-4">
+          <NokiaBounceGame
+            resetSignal={gameResetSignal}
+            onMilestone={handleMilestone}
           />
         </div>
 
         {/* Act 3: Terminal + link columns */}
         <div className="grid lg:grid-cols-[1.15fr_1fr] gap-10 py-12 border-b border-line">
-          <FooterTerminal
-            onSelectEra={setActiveEraIndex}
-            shellEcho={shellEcho}
-          />
+          <FooterTerminal onStartGame={handleStartGame} shellEcho={shellEcho} />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
             <div>

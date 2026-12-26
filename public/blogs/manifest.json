@@ -1,9 +1,59 @@
 [
   {
+    "slug": "where-will-2031-senior-engineers-come-from",
+    "title": "Where Will 2031's Senior Engineers Come From? AI, Rattle, Blood & the Junior Gap",
+    "date": "2026-12-25",
+    "excerpt": "Compilers like Rattle and Blood can prove code matches a spec, but only senior judgment catches missing edge cases and production realities. If AI replaces junior hiring today, how will the industry grow tomorrow's seniors?",
+    "tags": ["ai", "software-engineering", "code-review", "hiring"],
+    "source": "LinkedIn",
+    "externalUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7542277473330425856/",
+    "readingTime": "3 min"
+  },
+  {
+    "slug": "llm-watch-for-linux-rust-gtk4",
+    "title": "LLM Watch for Linux: Tracking Multi-Provider AI Quotas in Rust & GTK4",
+    "date": "2026-12-14",
+    "excerpt": "Why I built a CodexBar-inspired Linux top-bar monitor in Rust, GTK4, and libadwaita to track 5-hour limits, weekly quotas, and 30-day token spend across Claude, Gemini, Antigravity, GLM, Codex, and more.",
+    "tags": ["rust", "linux", "gtk4", "ai", "open-source"],
+    "source": "LinkedIn",
+    "externalUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7538084132032012288/",
+    "readingTime": "2 min"
+  },
+  {
+    "slug": "laravel-rust-beta-18x-throughput",
+    "title": "Laravel Rust Public Beta: 18× Throughput & First Impressions for Laravel Devs",
+    "date": "2026-12-02",
+    "excerpt": "A hands-on breakdown of Taylor Otwell's Laravel Rust beta on Axum and Tokio — single-binary builds, durable workflows, early 1,774 RPS Cloud benchmarks vs PHP, and the cold-build trade-offs to know.",
+    "tags": ["laravel", "rust", "backend", "performance"],
+    "source": "LinkedIn",
+    "externalUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7533722271358574592/",
+    "readingTime": "3 min"
+  },
+  {
+    "slug": "agy-lens-antigravity-real-time-monitor",
+    "title": "Agy Lens: Real-Time Context Monitor, Quota Burn-Rate & Search for Antigravity",
+    "date": "2026-11-26",
+    "excerpt": "Introducing an open-source, zero-dependency Python + single-HTML Antigravity side-pane dashboard for tracking per-turn token growth, 5h/weekly quota burn rates, startup setup footprint, cross-chat search, and stuck-loop alerts.",
+    "tags": ["ai", "developer-tools", "open-source", "python"],
+    "source": "LinkedIn",
+    "externalUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7531550570801831936/",
+    "readingTime": "2 min"
+  },
+  {
+    "slug": "php-zend-engine-opcache-jit-explained",
+    "title": "PHP Zend Engine Explained: AST, Opcodes, OPcache & When JIT Matters",
+    "date": "2026-07-19",
+    "excerpt": "How PHP actually runs under the hood — from tokenization and AST compilation into Zend VM opcodes, why OPcache transforms request speed, and where JIT, generators, fibers, and reflection fit in.",
+    "tags": ["php", "zend", "backend", "internals"],
+    "source": "LinkedIn",
+    "externalUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7484409124756324352/",
+    "readingTime": "2 min"
+  },
+  {
     "slug": "brief-history-of-php",
     "title": "Brief History of PHP - From Personal Tool to the Web's Backbone",
     "date": "2026-06-21",
-    "excerpt": "A brief history of php.",
+    "excerpt": "How Rasmus Lerdorf's 1994 personal C scripts evolved through the Zend Engine into modern PHP 8 — powering much of the web along the way.",
     "tags": ["php", "zend"],
     "file": "/blogs/brief-history-of-php.md",
     "readingTime": "5 min"

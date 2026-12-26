@@ -21,6 +21,16 @@ const manifest = [
     file: '/blogs/second-post.md',
     readingTime: '3 min',
   },
+  {
+    slug: 'linkedin-rust-post',
+    title: 'Laravel Rust Public Beta',
+    date: '2026-12-02',
+    excerpt: 'Hands-on notes on Laravel Rust and 18x throughput.',
+    tags: ['laravel', 'rust'],
+    source: 'LinkedIn',
+    externalUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7533722271358574592/',
+    readingTime: '3 min',
+  },
 ];
 
 beforeEach(() => {
@@ -67,4 +77,24 @@ test('renders tag pills', async () => {
     expect(screen.getAllByText('#general').length).toBeGreaterThan(0);
   });
   expect(screen.getAllByText('#react').length).toBeGreaterThan(0);
+});
+
+test('renders external LinkedIn post linking directly to LinkedIn', async () => {
+  render(
+    <MemoryRouter>
+      <Blog />
+    </MemoryRouter>
+  );
+
+  await waitFor(() => {
+    expect(screen.getByText('Laravel Rust Public Beta')).toBeInTheDocument();
+  });
+
+  const externalLink = screen.getByRole('link', { name: /Laravel Rust Public Beta/i });
+  expect(externalLink).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/feed/update/urn:li:activity:7533722271358574592/'
+  );
+  expect(externalLink).toHaveAttribute('target', '_blank');
+  expect(externalLink).toHaveAttribute('rel', 'noopener noreferrer');
 });

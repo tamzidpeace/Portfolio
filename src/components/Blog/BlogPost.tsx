@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { FiArrowLeft, FiClock } from "react-icons/fi";
+import { FiArrowLeft, FiArrowUpRight, FiClock, FiExternalLink } from "react-icons/fi";
 import BlogMarkdown from "./BlogMarkdown.tsx";
 import type { BlogPostMeta } from "@/types/blog";
 import usePageMeta from "@/hooks/usePageMeta.ts";
@@ -80,6 +80,7 @@ function BlogPost(): React.ReactElement {
         if (!found) throw new Error("Post not found");
         if (cancelled) return;
         setMeta(found);
+        if (!found.file) return undefined;
         return fetch(found.file);
       })
       .then((res) => {
@@ -172,10 +173,28 @@ function BlogPost(): React.ReactElement {
               )}
             </header>
 
-            {/* Markdown content */}
-            <div data-cursor="prose">
-              <BlogMarkdown content={content} />
-            </div>
+            {/* Markdown content or external redirect card */}
+            {meta.externalUrl && !content ? (
+              <div className="card p-7 sm:p-9">
+                <p className="text-ink/90 text-base sm:text-lg leading-relaxed">
+                  {meta.excerpt}
+                </p>
+                <a
+                  href={meta.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-solid mt-6"
+                >
+                  <FiExternalLink className="text-base" />
+                  Read full post on {meta.source ?? "external site"}
+                  <FiArrowUpRight className="text-base" />
+                </a>
+              </div>
+            ) : (
+              <div data-cursor="prose">
+                <BlogMarkdown content={content} />
+              </div>
+            )}
 
             {/* Footer nav */}
             <div className="mt-16 pt-8 border-t border-line flex flex-wrap items-center justify-between gap-4">

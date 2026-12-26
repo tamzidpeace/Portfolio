@@ -94,11 +94,31 @@ html.light {
 
   body {
     margin: 0;
-    background: var(--bg);
+    background: transparent;
     color: var(--ink);
     font-family: var(--font-sans);
     overflow-x: hidden;
-    transition: background-color 0.4s ease, color 0.4s ease;
+    transition: color 0.4s ease;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -20;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% -5%, rgba(70, 224, 140, 0.08), transparent 62%),
+      radial-gradient(ellipse 65% 50% at 88% 92%, rgba(110, 168, 254, 0.055), transparent 65%),
+      var(--bg);
+    transition: background-color 0.4s ease;
+  }
+
+  html.light body::before {
+    background:
+      radial-gradient(ellipse 80% 55% at 50% -5%, rgba(11, 158, 86, 0.06), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 90%, rgba(37, 99, 235, 0.04), transparent 62%),
+      var(--bg);
   }
 
   ::selection {
@@ -471,6 +491,63 @@ html.light {
 @keyframes ping {
   0% { transform: scale(1); opacity: 0.9; }
   75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* Welcome Intro Animations */
+.intro-rise {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: intro-rise-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-pop {
+  display: inline-block;
+  animation: intro-pop-in 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.intro-progress-bar {
+  width: 0%;
+  animation: intro-progress-fill 2.55s linear forwards;
+}
+
+@keyframes intro-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-progress-fill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-rise,
+  .intro-pop {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .intro-progress-bar {
+    width: 100%;
+    animation: none;
+  }
 }
 
 /* Route loader */

@@ -1,4 +1,5 @@
-import { FiDownload } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { FiArrowUpRight, FiDownload } from "react-icons/fi";
 import Reveal from "@/components/ui/Reveal.tsx";
 import SectionHeader from "@/components/ui/Section.tsx";
 import { profile } from "@/data/profile.ts";
@@ -140,6 +141,29 @@ export default function Resume() {
     "AI-First Engineering", "LLM APIs (OpenAI / Gemini)", "Claude Code · Codex · MCP",
   ];
 
+  const keyProjects = [
+    {
+      name: "Softzino Platform — Identity, Console & Billing",
+      desc: "Central OAuth2/OIDC SSO, workspace provisioning, and billing uniting Hishabi, HRMS, Jibon Sheba, and Accounting.",
+      stack: "Laravel 13 · React 19 · Inertia · PostgreSQL · Redis",
+    },
+    {
+      name: "Hishabi — Multi-Tenant Inventory & POS",
+      desc: "Retail & pharmacy inventory/POS with B2B multi-tier pricing, financial ledgers, tax rules, and Typesense search.",
+      stack: "Laravel · Vue 3 · Inertia · PostgreSQL · Typesense",
+    },
+    {
+      name: "Jibon Sheba, Maway & Limadi",
+      desc: "Diagnostic hospital software (Jibon Sheba) plus international Denmark multi-app platforms for driving schools (Maway) and fleet delivery (Limadi).",
+      stack: "Laravel · Flutter · React · MySQL · Firebase",
+    },
+    {
+      name: "Personal & Open-Source Products (12+ Shipped)",
+      desc: "MuminMate (Android & PWA prayer DND & Quran), Tohobil (Flutter + Riverpod finance & PWA), Chirkut, Agy Lens, Tadhkirah, TraceOff, Hawa AQI, and LLM Watch.",
+      stack: "Flutter · React · TypeScript · Rust · Python · Tauri",
+    },
+  ];
+
   return (
     <div className="pt-36 sm:pt-44">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
@@ -193,6 +217,36 @@ export default function Resume() {
                 </li>
               ))}
             </ol>
+
+            {/* Key Projects synced with Google Docs CV */}
+            <div className="mt-14">
+              <div className="flex items-end justify-between gap-4 mb-8">
+                <SectionHeader kicker="// key projects" title="Shipped." className="mb-0" />
+                <Link
+                  to="/apps"
+                  className="font-mono text-xs text-accent hover:underline inline-flex items-center gap-1 mb-1 shrink-0"
+                >
+                  Full catalog <FiArrowUpRight className="text-sm" />
+                </Link>
+              </div>
+              <div className="space-y-4">
+                {keyProjects.map((project, index) => (
+                  <Reveal key={project.name} delay={index * 60}>
+                    <div className="card card-hover p-6">
+                      <h3 className="font-display text-base font-semibold text-ink">
+                        {project.name}
+                      </h3>
+                      <p className="mt-2 text-sm text-mute leading-relaxed">
+                        {project.desc}
+                      </p>
+                      <p className="mt-3 font-mono text-[0.68rem] text-accent">
+                        {project.stack}
+                      </p>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Education / Skills / Achievements (5 cols) */}

@@ -29,14 +29,16 @@ const apps = appBlocks
   })
   .filter((a) => a.slug);
 
-// --- blog posts ---
+// --- blog posts (internal markdown routes only) ---
 const manifest = JSON.parse(
   readFileSync(resolve(root, "public/blogs/manifest.json"), "utf8"),
 );
-const posts = manifest.map((p) => ({
-  slug: p.slug,
-  lastmod: /^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date : today(),
-}));
+const posts = manifest
+  .filter((p) => !p.externalUrl)
+  .map((p) => ({
+    slug: p.slug,
+    lastmod: /^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date : today(),
+  }));
 
 const urls = [
   ...staticRoutes.map((r) => ({ ...r, lastmod: today() })),

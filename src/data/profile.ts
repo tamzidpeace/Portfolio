@@ -13,10 +13,10 @@ export const profile = {
   ],
   headline: ["I build", "useful software", "for people."],
   intro:
-    "AI-first full-stack engineer and problem solver building enterprise platforms and open-source tools. Deep roots in PHP/Laravel, React, and Vue alongside Node.js, NestJS, Next.js, and mobile apps (Flutter, React Native, Native Android & iOS) — crafting beneficial software for people.",
+    "AI-first full-stack engineer and problem solver architecting enterprise ERP, POS, hospital, and delivery platforms alongside open-source tools — spanning Frontend, Backend, Mobile (Flutter, React Native, Native Android & iOS), and hardware-level integrations.",
   bio: [
     "I'm Arafat Kamal — an AI-first full-stack software engineer and competitive problem solver (programming contests & hackathons) building scalable web, mobile, and enterprise systems since 2020. Most of my web career has been rooted in PHP, Laravel, React, and Vue, and today I work primarily with Node.js, NestJS, and Next.js alongside cross-stack work in Flutter, React Native, Native Android (Java), Native iOS, .NET, Rust, and Go.",
-    "I've shipped production systems for both local and international clients across ERP, e-Procurement, accounting, POS, e-commerce, management systems, Facebook-style social media platforms, fintech, fleet management, and diagnostics — while actively exploring AWS, microservices, and system design.",
+    "I've led and shipped production systems for local and international clients (Bangladesh, Denmark, Middle East) across multi-tenant ERP, POS & stock management, e-commerce, hospital/diagnostic software, delivery & fleet tracking, virtual queue management, social platforms, and fintech — including hands-on POS/clinic hardware integrations.",
     "Beyond enterprise work, I build open-source software using agentic AI workflows (Claude Code, Codex, MCP) alongside traditional engineering. Guided by a simple purpose: building ethical, beneficial software that genuinely serves people — for good in this world and the hereafter.",
   ],
   email: "tamjedpeace@gmail.com",

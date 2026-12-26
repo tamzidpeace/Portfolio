@@ -17,10 +17,11 @@ export interface CatalogApp {
   slug: string;
   name: string;
   nativeName?: string;
+  role?: string;
   tagline: string;
   description: string;
   category: AppCategory;
-  /** personal = open-source side projects · professional = client/company work */
+  /** professional = enterprise/client work · personal = open-source products */
   kind: AppKind;
   platforms: string[];
   tech: string[];
@@ -29,386 +30,171 @@ export interface CatalogApp {
   license?: string;
   updated: string; // ISO date
   featured?: boolean;
-  /** card/detail thumbnail under /thumbs — screenshots, store art or generated tiles */
+  /** True when a personal app does not yet have a dedicated public website */
+  needsPublicSite?: boolean;
+  /** card/detail thumbnail under /thumbs — live site screenshots or coming-soon placeholder */
   thumbnail?: string;
   links: AppLink;
   highlights?: string[];
 }
 
 /**
- * The catalog. Add a new entry here whenever a new app ships —
- * the index and detail pages render straight from this file.
+ * The catalog — CV-first Enterprise & Client case studies lead, followed by
+ * Personal / Open-Source products strictly ordered in descending order of impact.
  */
 export const apps: CatalogApp[] = [
-  // ─── Personal · open source ───────────────────────────────────────
-  {
-    slug: "clipo",
-    name: "Clipo",
-    tagline: "Clipboard history & snippet manager that lives in your menubar.",
-    description:
-      "A cross-platform clipboard history and snippet manager. Paste smarter: searchable history, pinned snippets, and instant recall across Windows, macOS and Linux — built natively with Tauri v2.",
-    category: "desktop",
-    kind: "personal",
-    platforms: ["Windows", "macOS", "Linux"],
-    tech: ["Rust", "Tauri v2", "Svelte 5", "TypeScript"],
-    status: "building",
-    updated: "2026-11-26",
-    featured: true,
-    thumbnail: "/thumbs/clipo.png",
-    links: {
-      repo: "https://github.com/tamzidpeace/clipo",
-      docs: "https://github.com/tamzidpeace/clipo#readme",
-      download: "https://github.com/tamzidpeace/clipo/releases",
-    },
-    highlights: [
-      "Searchable clipboard history with pinned snippets",
-      "Native performance via Rust + Tauri v2 — tiny footprint",
-      "Cross-platform: Windows, macOS, Linux from one codebase",
-    ],
-  },
-  {
-    slug: "potrika",
-    name: "Potrika",
-    nativeName: "পত্রিকা",
-    tagline: "Every Bangladeshi newspaper, one ad-free reading room.",
-    description:
-      "A directory of Bangladeshi newspapers with clean, ad-free reading. Rebuilt statically every hour — no database, no tracking, no clutter. Free and MIT-licensed.",
-    category: "web",
-    kind: "personal",
-    platforms: ["Web"],
-    tech: ["TypeScript", "Static site", "Hourly rebuilds"],
-    status: "beta",
-    version: "0.0.1-beta",
-    license: "MIT",
-    updated: "2026-11-28",
-    featured: true,
-    thumbnail: "/thumbs/potrika.png",
-    links: {
-      repo: "https://github.com/tamzidpeace/potrika-web",
-      docs: "https://github.com/tamzidpeace/potrika-web#readme",
-      download: "https://github.com/tamzidpeace/potrika-web/releases",
-    },
-    highlights: [
-      "Ad-free reading across all major Bangladeshi newspapers",
-      "Hourly static rebuilds — zero database, zero tracking",
-      "Open source under MIT",
-    ],
-  },
-  {
-    slug: "traceoff",
-    name: "TraceOff",
-    tagline: "Scrub hidden metadata from your files — 100% in your browser.",
-    description:
-      "An offline-ready metadata scrubber for JPEG, PNG, WebP and PDF files. Everything runs client-side: your files never leave your device. Strip GPS tags, author names, device info before sharing.",
-    category: "web",
-    kind: "personal",
-    platforms: ["Web", "Offline-ready"],
-    tech: ["TypeScript", "Client-side only", "PWA-ready"],
-    status: "live",
-    updated: "2026-11-26",
-    featured: true,
-    thumbnail: "/thumbs/traceoff.png",
-    links: {
-      repo: "https://github.com/tamzidpeace/traceoff",
-      docs: "https://github.com/tamzidpeace/traceoff#readme",
-    },
-    highlights: [
-      "100% client-side — files never leave the browser",
-      "Supports JPEG, PNG, WebP and PDF",
-      "Works offline — scrub anywhere, anytime",
-    ],
-  },
-  {
-    slug: "hawa-aqi",
-    name: "Hawa",
-    nativeName: "হাওয়া",
-    tagline: "Live air quality for your neighborhood, in Bangla & English.",
-    description:
-      "A progressive web app showing real-time Air Quality Index with practical health advice. Built for Bangladesh's air, bilingual by default, installable and works on any phone.",
-    category: "pwa",
-    kind: "personal",
-    platforms: ["Web", "Android", "iOS"],
-    tech: ["React", "Vite", "TypeScript", "PWA", "Open-Meteo API"],
-    status: "live",
-    updated: "2026-11-13",
-    thumbnail: "/thumbs/hawa-aqi.png",
-    links: {
-      repo: "https://github.com/tamzidpeace/hawa-aqi",
-      site: "https://hawa-aqi.vercel.app",
-      docs: "https://github.com/tamzidpeace/hawa-aqi#readme",
-    },
-    highlights: [
-      "Real-time AQI with health advice in বাংলা and English",
-      "Installable PWA — works offline after first load",
-      "Powered by open data (Open-Meteo)",
-    ],
-  },
-  {
-    slug: "agy-lens",
-    name: "Agy Lens",
-    tagline: "See your AI context window before it fills up.",
-    description:
-      "A real-time context-window monitor, bloat inspector and configurable threshold guard for Antigravity. Know exactly how much context your agent session is burning — before it degrades.",
-    category: "plugin",
-    kind: "personal",
-    platforms: ["Antigravity"],
-    tech: ["HTML", "TypeScript", "Editor tooling"],
-    status: "live",
-    updated: "2026-11-26",
-    thumbnail: "/thumbs/agy-lens.png",
-    links: {
-      repo: "https://github.com/tamzidpeace/agy-lens",
-      docs: "https://github.com/tamzidpeace/agy-lens#readme",
-    },
-    highlights: [
-      "Real-time context window monitoring",
-      "Bloat inspector finds what's eating your tokens",
-      "Configurable threshold guards",
-    ],
-  },
-  {
-    slug: "touch-block",
-    name: "Touch Block",
-    tagline: "Lock the screen against stray fingers — hand your phone over safely.",
-    description:
-      "An Android app that blocks touch input so you can hand your phone to a kid, show a photo, or play a video without accidental taps. Overlay settings, simple and battery-friendly.",
-    category: "mobile",
-    kind: "personal",
-    platforms: ["Android"],
-    tech: ["Flutter", "Dart", "Android"],
-    status: "live",
-    version: "1.0.0",
-    updated: "2026-09-16",
-    thumbnail: "/thumbs/touch-block.png",
-    links: {
-      repo: "https://github.com/tamzidpeace/touch-block",
-      docs: "https://github.com/tamzidpeace/touch-block#readme",
-      download: "https://github.com/tamzidpeace/touch-block/releases",
-      privacy: "/touch-block/privacy",
-    },
-    highlights: [
-      "One-tap full-screen touch lock",
-      "Configurable overlay settings",
-      "Perfect for handing your phone to kids",
-    ],
-  },
-  {
-    slug: "lekhok",
-    name: "Lekhok",
-    nativeName: "লেখক",
-    tagline: "A writing tool — early days, shipping soon.",
-    description:
-      "An early-stage, open-source writing project. Scope and write-ups are landing in the repository as it takes shape.",
-    category: "web",
-    kind: "personal",
-    platforms: ["Web"],
-    tech: ["TypeScript"],
-    status: "building",
-    updated: "2026-11-01",
-    thumbnail: "/thumbs/lekhok.png",
-    links: {
-      repo: "https://github.com/tamzidpeace/lekhok",
-    },
-  },
-  {
-    slug: "hisheb",
-    name: "Hisheb",
-    nativeName: "হিসেব",
-    tagline: "A personal expense manager — know where every taka goes.",
-    description:
-      "A native Android expenditure manager designed, built and published independently — one of four personal mobile apps. Track daily spending, keep a running ledger of জমা-খরচ, and see where the month actually went.",
-    category: "mobile",
-    kind: "personal",
-    platforms: ["Android"],
-    tech: ["Flutter", "Dart", "Android"],
-    status: "live",
-    updated: "2025-01-01",
-    thumbnail: "/thumbs/hisheb.svg",
-    links: {},
-    highlights: [
-      "Designed and deployed end-to-end as an independent developer",
-      "Local-first expense tracking — a digital খাতা for daily spending",
-      "Built for quick entry: log an expense in seconds",
-    ],
-  },
-  {
-    slug: "mumin-mate",
-    name: "Mumin Mate",
-    nativeName: "মুমিন মেট",
-    tagline: "An Islamic lifestyle companion for daily practice.",
-    description:
-      "An Islamic lifestyle platform designed and deployed independently — part of a suite of four personal mobile apps. Built as a quiet daily companion for practice and habit-building, in Bangla and English.",
-    category: "mobile",
-    kind: "personal",
-    platforms: ["Android"],
-    tech: ["Flutter", "Dart", "Android"],
-    status: "live",
-    updated: "2025-01-01",
-    thumbnail: "/thumbs/mumin-mate.svg",
-    links: {},
-    highlights: [
-      "Designed and deployed end-to-end as an independent developer",
-      "Islamic lifestyle platform — daily practice in your pocket",
-      "Bilingual by default: বাংলা and English",
-    ],
-  },
-
-  // ─── Professional · client & company work ─────────────────────────
-  {
-    slug: "softzino-platform",
-    name: "Softzino Platform",
-    tagline: "Identity, console & billing for the Softzino ERP suite.",
-    description:
-      "Primary engineer on the central platform behind Softzino's products — a monorepo of a console service and an identity provider (both Laravel). It provides OAuth2/OIDC single sign-on, workspace provisioning, subscription lifecycles and centralized billing, uniting Hishabi, HRMS, Jibon Sheba, Petty Cash and Accounting into one ecosystem on a database-per-tenant architecture.",
-    category: "web",
-    kind: "professional",
-    platforms: ["Web"],
-    tech: ["Laravel", "React", "Inertia.js", "TypeScript", "PostgreSQL", "Redis", "OAuth2/OIDC"],
-    status: "live",
-    updated: "2026-11-01",
-    thumbnail: "/thumbs/softzino-platform.svg",
-    links: {},
-    highlights: [
-      "OpenID Connect single sign-on across every Softzino product",
-      "Workspace provisioning and subscription lifecycle workflows",
-      "Database-per-tenant architecture with centralized billing",
-      "Docker Compose stack with an nginx gateway routing by Host",
-    ],
-  },
+  // ─── Professional · Enterprise & Client Systems (CV-First) ────────
   {
     slug: "hishabi",
     name: "Hishabi",
-    tagline: "Multi-tenant inventory & POS platform serving real businesses.",
+    role: "Lead Developer & Team Lead · Softzino",
+    tagline:
+      "Multi-tenant inventory, stock management, e-commerce & POS platform serving real retail and pharmacy businesses.",
     description:
-      "Lead developer on Hishabi — a multi-tenant inventory and POS platform for retail and pharmacy, built with Laravel and Vue 3. Multi-package architecture, B2B multi-tier pricing, tax calculation, financial ledgers and real-time reporting for ~10 active tenant environments, with authentication flowing through Softzino Platform's OIDC SSO.",
+      "Lead developer and team lead on Hishabi — Softzino's flagship multi-tenant stock management, e-commerce, and POS platform serving ~10 active retail and pharmacy tenant environments. Built on a multi-package Laravel 13 + Vue 3 + Inertia architecture with B2B multi-tier pricing, tax calculation, financial ledgers, subscriptions, POS hardware integration (barcode scanners & receipt printers), and Softzino Platform OIDC SSO.",
     category: "web",
     kind: "professional",
-    platforms: ["Web"],
-    tech: ["Laravel", "Vue 3", "Inertia.js", "TypeScript", "PostgreSQL", "Redis", "Typesense"],
+    platforms: ["Web", "POS Hardware"],
+    tech: [
+      "Laravel",
+      "Vue 3",
+      "Inertia.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "Typesense",
+    ],
     status: "live",
     updated: "2026-11-01",
+    featured: true,
     thumbnail: "/thumbs/hishabi.jpg",
     links: {
       site: "https://hishabi.com",
     },
     highlights: [
-      "Multi-tenant architecture serving ~10 active tenant businesses",
-      "Core transactional modules: B2B pricing, tax, ledgers, subscriptions",
-      "Two-tier M2M authentication design for inter-app integration",
-      "90%+ backend test coverage with PHPUnit and Pest",
+      "Multi-tenant inventory, stock management, e-commerce & POS serving ~10 active retail and pharmacy tenants",
+      "Core transactional engine: B2B multi-tier pricing, tax rules, financial ledgers & subscription lifecycles",
+      "Hardware-level retail POS integration for barcode scanners and thermal receipt printing",
+      "Two-tier M2M auth, OIDC SSO integration, and 90%+ backend test coverage with PHPUnit & Pest",
     ],
   },
   {
-    slug: "softzino-pay",
-    name: "Softzino Pay",
-    tagline: "Hosted payment service — one checkout for every Softzino product.",
+    slug: "softzino-platform",
+    name: "Softzino Platform",
+    role: "Primary Architect · Softzino ERP Suite",
+    tagline:
+      "Central identity (OIDC SSO), workspace provisioning & billing uniting the entire Softzino ERP ecosystem.",
     description:
-      "The hosted payment service behind pay.softzino.com. Products like NeoComerz, JibonSheba and HRMS never touch a payment gateway: they open a checkout session over the API, redirect the payer to the hosted page, and wait for a signed webhook. Adding a product means registering it — not writing gateway code again. SSLCommerz and bKash settle into one shared merchant account.",
+      "Primary engineer and architect behind Softzino's central ERP platform — a monorepo combining a console service and an OAuth2/OIDC identity provider. Powers single sign-on, automated workspace provisioning, subscription lifecycles, and centralized billing across Hishabi, HRMS, Jibon Sheba, Petty Cash, and Accounting on a database-per-tenant architecture.",
     category: "web",
     kind: "professional",
     platforms: ["Web"],
-    tech: ["Laravel", "REST API", "SSLCommerz", "bKash", "Webhooks"],
-    status: "live",
-    updated: "2026-11-01",
-    thumbnail: "/thumbs/softzino-pay.svg",
-    links: {
-      site: "https://pay.softzino.com",
-    },
-    highlights: [
-      "Hosted checkout — products integrate via one API call",
-      "SSLCommerz (card, bank, mobile banking) and bKash tokenized checkout",
-      "Signed webhooks tell each product when payment settles",
-      "client_credentials Bearer auth for merchant apps",
+    tech: [
+      "Laravel",
+      "React",
+      "Inertia.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "OAuth2/OIDC",
     ],
-  },
-  {
-    slug: "petty-cash",
-    name: "Petty Cash",
-    tagline: "Petty cash management as a package, a UI and a standalone app.",
-    description:
-      "Softzino's petty cash module, built three ways: a Laravel package (softzino/pettycash-core on Packagist) owning the domain, a Vue-based UI package, and a standalone deployment. Integrates with Hishabi over a two-tier M2M authentication design — IP-whitelisted master-secret for tenant provisioning, per-tenant credential rotation for daily API calls.",
-    category: "web",
-    kind: "professional",
-    platforms: ["Web"],
-    tech: ["Laravel", "Package development", "Vue", "M2M auth"],
     status: "live",
     updated: "2026-11-01",
-    thumbnail: "/thumbs/petty-cash.svg",
+    featured: true,
+    thumbnail: "/thumbs/softzino-platform.svg",
     links: {},
     highlights: [
-      "Reusable Laravel package published on Packagist",
-      "Two-tier M2M authentication with Hishabi integration",
-      "Custom Laravel middleware over Passport/Sanctum for leaner auth",
-      "Same domain, three shapes: package, UI library, standalone app",
+      "OpenID Connect single sign-on uniting Hishabi, HRMS, Jibon Sheba, Petty Cash & Accounting",
+      "Automated database-per-tenant workspace provisioning and subscription billing workflows",
+      "Docker Compose + Nginx host-routing gateway engineered for multi-product isolation",
+      "Centralized permission boundaries and inter-service token governance",
     ],
   },
   {
     slug: "jibon-sheba",
     name: "Jibon Sheba",
-    tagline: "Diagnostic management platform — founded end-to-end.",
+    role: "Founding Developer · Hospital & Diagnostic ERP",
+    tagline:
+      "Hospital and diagnostic management software — founded from Phase 1 architecture through production launch.",
     description:
-      "Founding developer of Jibon Sheba, a diagnostic management system. Led Phase 1 from architecture through production launch: role-based access control, lab test tracking, automated workflows and patient management — then transitioned ownership to a dedicated team to focus on Hishabi. Now part of the Softzino ecosystem behind platform SSO and Softzino Pay checkout.",
+      "Founding developer of Jibon Sheba, an end-to-end hospital and diagnostic center management platform. Architected and shipped Phase 1 into production: granular role-based access control, diagnostic lab test tracking, automated billing & report workflows, patient management, and clinic hardware/printer integrations — now integrated with Softzino SSO and Softzino Pay.",
     category: "web",
     kind: "professional",
-    platforms: ["Web"],
+    platforms: ["Web", "Clinic Hardware"],
     tech: ["Laravel", "Vue", "Inertia.js", "TypeScript", "PostgreSQL"],
     status: "live",
     updated: "2024-06-01",
+    featured: true,
     thumbnail: "/thumbs/jibonsheba.jpg",
     links: {
       site: "https://jibonsheba.com",
     },
     highlights: [
-      "Led Phase 1 end-to-end — architecture to production launch",
-      "Role-based access control and lab test tracking",
-      "Automated workflows and patient management",
+      "Founded Phase 1 end-to-end — domain modeling, architecture, and production rollout",
+      "Hospital & diagnostic operations: RBAC, lab test pipelines, patient records & automated reports",
+      "Hardware-level integration for lab report & receipt printing workflows",
+      "Transitioned cleanly to a dedicated team while remaining integrated with Softzino SSO & Pay",
     ],
   },
   {
-    slug: "garage-inventory",
-    name: "Garage Inventory",
-    tagline: "Modernizing a legacy multi-tenant codebase without breaking tenants.",
+    slug: "limadi",
+    name: "Limadi",
+    role: "Full-Stack Web & Flutter · Denmark",
+    tagline:
+      "Delivery & fleet management ecosystem across 3 mobile apps and 3 web portals with real-time GPS tracking.",
     description:
-      "Took a legacy multi-tenant garage inventory codebase and refactored messy patterns into clean, maintainable modules — applying performance optimizations while preserving backward compatibility for every existing tenant. No rewrites, no downtime, just patient archaeology.",
+      "Built for an international client in Denmark (Genie InfoTech): a full-scale delivery and fleet management platform uniting 3 Flutter mobile applications (Customer, Company, and Driver) with 3 dedicated web portals (Customer Web, Company Web, and Admin Panel). Powered by a Laravel API, React web surfaces, and Firebase real-time dispatch & GPS tracking.",
     category: "web",
     kind: "professional",
-    platforms: ["Web"],
-    tech: ["Laravel", "Multi-tenancy", "Refactoring", "Performance"],
+    platforms: ["Web", "Android", "iOS"],
+    tech: ["Laravel", "Flutter", "React", "MySQL", "Firebase"],
     status: "live",
-    updated: "2025-06-01",
-    thumbnail: "/thumbs/garage-inventory.svg",
-    links: {},
+    updated: "2023-02-01",
+    featured: true,
+    thumbnail: "/thumbs/limadi.jpg",
+    links: {
+      site: "https://limadi.dk",
+    },
     highlights: [
-      "Legacy multi-tenant codebase modernization",
-      "Clean, maintainable modules from messy patterns",
-      "Backward compatibility preserved for existing tenants",
+      "International production deployment in Denmark (limadi.dk)",
+      "3 Flutter mobile apps (Customer, Company, Driver) synchronized in real time",
+      "3 web portals (Customer, Company, Admin) with live fleet & delivery tracking",
+      "End-to-end dispatch, route status updates, and Firebase real-time notifications",
     ],
   },
   {
-    slug: "autoofix",
-    name: "AutoOfix",
-    tagline: "A content-driven company site on the Nuxt 3 stack.",
+    slug: "virtualq",
+    name: "VirtualQ",
+    role: "Full-Stack Web, API & Flutter · Genie InfoTech",
+    tagline:
+      "Smart virtual queue management — web portal, REST API, display flow, and mobile app eliminating physical lines.",
     description:
-      "Website for AutoOfix built on Nuxt 3 and Nuxt Content — markdown-driven pages, static generation and a clean content workflow the team can edit without touching components.",
+      "Engineered a complete virtual queue management platform spanning a web dashboard, REST API, and Flutter mobile application. Customers join queues remotely, receive live wait-time & turn updates, and check in smoothly — replacing physical waiting rooms with a predictable digital queue flow.",
     category: "web",
     kind: "professional",
-    platforms: ["Web"],
-    tech: ["Nuxt 3", "Nuxt Content", "Vue"],
+    platforms: ["Web", "Android", "iOS"],
+    tech: ["Laravel", "REST API", "Flutter", "MySQL"],
     status: "live",
-    updated: "2026-11-01",
-    thumbnail: "/thumbs/autoofix.svg",
-    links: {},
+    updated: "2023-06-01",
+    featured: true,
+    thumbnail: "/thumbs/virtualq.svg",
+    links: {
+      site: "https://vq.atiar.info",
+    },
     highlights: [
-      "Nuxt 3 + Nuxt Content — markdown-driven pages",
-      "Content workflow the team can own without code changes",
+      "Eliminates physical waiting lines with remote token booking and live turn progression",
+      "Unified Laravel REST API serving web counter portals and Flutter mobile clients",
+      "Real-time queue status updates and multi-counter queue orchestration",
     ],
   },
   {
     slug: "maway",
     name: "Maway",
-    tagline: "Driving-school management across 3 mobile apps and 2 web panels.",
+    role: "Full-Stack Web & Flutter · Denmark",
+    tagline:
+      "International driving-school management platform across 3 Flutter mobile apps and 2 web panels.",
     description:
-      "A driving-school management platform for Maway, deployed internationally in Denmark. Three mobile apps — school, instructor and student — plus two web applications (admin and school panel): instructors publish their skills, students book lessons from renowned schools.",
+      "A driving-school management ecosystem built for Maway in Denmark. Connects schools, instructors, and students across 3 Flutter mobile apps (School, Instructor, Student) and 2 web applications (Admin & School Panel) for skill listings, lesson scheduling, and bookings.",
     category: "web",
     kind: "professional",
     platforms: ["Web", "Android", "iOS"],
@@ -421,97 +207,42 @@ export const apps: CatalogApp[] = [
     },
     highlights: [
       "International deployment in Denmark (maway.dk)",
-      "3 Flutter apps: school, instructor and student",
-      "Admin and school web panels",
+      "3 Flutter mobile apps: School, Instructor, and Student",
+      "Admin and school web panels backed by Laravel & Firebase",
     ],
   },
   {
-    slug: "limadi",
-    name: "Limadi",
-    tagline: "Fleet management with real-time tracking across 3 apps and web panels.",
+    slug: "softzino-pay",
+    name: "Softzino Pay",
+    role: "Lead Backend Engineer · Payment Gateway",
+    tagline:
+      "Hosted payment service — one checkout API for every Softzino ERP product.",
     description:
-      "A comprehensive fleet management system for Limadi (Denmark): three mobile apps — customer, company and driver — plus web panels, with real-time tracking and fleet operations management on a Laravel backend.",
+      "The hosted payment service behind pay.softzino.com. Products like NeoComerz, Jibon Sheba, and HRMS never touch raw gateway code: they open a checkout session over one API, redirect the payer to the hosted checkout, and listen for signed webhooks. SSLCommerz and bKash tokenized checkout settle into one unified merchant pipeline.",
     category: "web",
     kind: "professional",
-    platforms: ["Web", "Android", "iOS"],
-    tech: ["Laravel", "Flutter", "React", "MySQL", "Firebase"],
+    platforms: ["Web"],
+    tech: ["Laravel", "REST API", "SSLCommerz", "bKash", "Webhooks"],
     status: "live",
-    updated: "2023-02-01",
-    thumbnail: "/thumbs/limadi.jpg",
+    updated: "2026-11-01",
+    thumbnail: "/thumbs/softzino-pay.svg",
     links: {
-      site: "https://limadi.dk",
+      site: "https://pay.softzino.com",
     },
     highlights: [
-      "Real-time tracking and fleet operations management",
-      "3 mobile apps: customer, company and driver",
-      "Web panels on a Laravel API",
-    ],
-  },
-  {
-    slug: "fe-pay",
-    name: "FE-Pay",
-    tagline: "Cross-platform money transfer — app, API and admin panel.",
-    description:
-      "A money transfer product built end-to-end for an international client: a Flutter mobile app for users, a Laravel REST API, and a full admin panel. Payment-gateway, WebSocket and third-party integrations under the hood.",
-    category: "mobile",
-    kind: "professional",
-    platforms: ["Android", "iOS", "Web"],
-    tech: ["Laravel", "Flutter", "Dart", "REST API"],
-    status: "live",
-    updated: "2023-07-01",
-    thumbnail: "/thumbs/fe-pay.svg",
-    links: {},
-    highlights: [
-      "Cross-platform money transfer (Android & iOS)",
-      "API + admin panel alongside the mobile app",
-      "Built for an international client",
-    ],
-  },
-  {
-    slug: "gifty",
-    name: "Gifty",
-    tagline: "Gift-card e-commerce with customer, shop and admin panels.",
-    description:
-      "An e-commerce platform for gift cards: customer web storefront, shop panel and admin panel, with a mobile app alongside. Laravel API serving both web and mobile clients.",
-    category: "web",
-    kind: "professional",
-    platforms: ["Web", "Android", "iOS"],
-    tech: ["Laravel", "React", "Flutter", "MySQL"],
-    status: "live",
-    updated: "2023-06-01",
-    thumbnail: "/thumbs/gifty.svg",
-    links: {},
-    highlights: [
-      "Gift-card commerce: customer, shop and admin surfaces",
-      "One Laravel API behind web and mobile",
-    ],
-  },
-  {
-    slug: "qetaty",
-    name: "Qetaty",
-    tagline: "Car-parts e-commerce for a Middle East client.",
-    description:
-      "E-commerce platform for car parts built for Qetaty in the Middle East: customer, shop and admin panels across mobile and web applications.",
-    category: "web",
-    kind: "professional",
-    platforms: ["Web", "Android", "iOS"],
-    tech: ["Laravel", "Flutter", "React", "MySQL"],
-    status: "live",
-    updated: "2023-06-01",
-    thumbnail: "/thumbs/qetaty.svg",
-    links: {},
-    highlights: [
-      "Car-parts vertical e-commerce",
-      "Customer, shop and admin panels",
-      "International client — Middle East",
+      "Hosted checkout — new ERP products integrate via a single API call",
+      "SSLCommerz (card, bank, MFS) and bKash tokenized checkout unified",
+      "Signed webhook callbacks with client_credentials Bearer authentication",
     ],
   },
   {
     slug: "biphip",
     name: "BipHip",
-    tagline: "A social platform with real-time messaging at its core.",
+    role: "Full-Stack Engineer · Social Platform",
+    tagline:
+      "Facebook-style social media platform with real-time WebSocket messaging at its core.",
     description:
-      "Full-featured social media application: real-time messaging over WebSocket, news feed, user profiles and social interactions — a Next.js front end on a Laravel backend.",
+      "Full-featured social media platform built with a Next.js front end on a Laravel backend: real-time messaging over WebSocket, dynamic news feed, rich user profiles, and interactive social graphs.",
     category: "web",
     kind: "professional",
     platforms: ["Web"],
@@ -523,36 +254,125 @@ export const apps: CatalogApp[] = [
       site: "https://biphip.com",
     },
     highlights: [
-      "Real-time messaging over WebSocket",
-      "News feed, profiles and social interactions",
-      "Next.js on a Laravel API",
+      "Real-time WebSocket chat and instant social notifications",
+      "News feed, profiles, and community interactions",
+      "Next.js client paired with a scalable Laravel API",
     ],
   },
   {
-    slug: "virtualq",
-    name: "VirtualQ",
-    tagline: "Virtual queue management — web, API and mobile.",
+    slug: "fe-pay",
+    name: "FE-Pay",
+    role: "Full-Stack & Mobile Engineer · Fintech",
+    tagline:
+      "Cross-platform international money transfer — Flutter app, Laravel API, and admin panel.",
     description:
-      "A queue management system that keeps people out of physical lines: a web app and API paired with a mobile app, so customers take a virtual spot and arrive when it's their turn.",
+      "A cross-platform money transfer product built end-to-end for an international client: Flutter Android & iOS mobile app, Laravel REST API, payment-gateway & WebSocket integrations, and a full operations admin panel.",
+    category: "mobile",
+    kind: "professional",
+    platforms: ["Android", "iOS", "Web"],
+    tech: ["Laravel", "Flutter", "Dart", "REST API"],
+    status: "live",
+    updated: "2023-07-01",
+    thumbnail: "/thumbs/fe-pay.svg",
+    links: {},
+    highlights: [
+      "Cross-platform money transfer on Android & iOS",
+      "Payment gateway, WebSocket & third-party API integrations",
+      "Full admin panel for compliance and transaction oversight",
+    ],
+  },
+  {
+    slug: "gifty",
+    name: "Gifty",
+    role: "Full-Stack & Mobile Engineer · E-Commerce",
+    tagline:
+      "Gift-card e-commerce platform with customer, shop, and admin surfaces.",
+    description:
+      "An e-commerce platform for digital gift cards spanning a customer web storefront, shop partner panel, admin panel, and Flutter mobile app powered by one Laravel REST API.",
     category: "web",
     kind: "professional",
     platforms: ["Web", "Android", "iOS"],
-    tech: ["Laravel", "REST API", "Flutter"],
+    tech: ["Laravel", "React", "Flutter", "MySQL"],
     status: "live",
     updated: "2023-06-01",
-    thumbnail: "/thumbs/virtualq.svg",
+    thumbnail: "/thumbs/gifty.svg",
     links: {},
     highlights: [
-      "Virtual queues instead of physical lines",
-      "Web app + API + mobile client",
+      "Gift-card commerce across customer, shop, and admin portals",
+      "Single Laravel API powering web and Flutter mobile apps",
+    ],
+  },
+  {
+    slug: "qetaty",
+    name: "Qetaty",
+    role: "Full-Stack & Mobile Engineer · Middle East",
+    tagline: "Car-parts vertical e-commerce for a Middle East client.",
+    description:
+      "Automotive parts e-commerce ecosystem built for Qetaty in the Middle East: customer, shop, and admin portals across mobile and web applications.",
+    category: "web",
+    kind: "professional",
+    platforms: ["Web", "Android", "iOS"],
+    tech: ["Laravel", "Flutter", "React", "MySQL"],
+    status: "live",
+    updated: "2023-06-01",
+    thumbnail: "/thumbs/qetaty.svg",
+    links: {},
+    highlights: [
+      "Automotive vertical e-commerce for a Middle East client",
+      "Customer, shop, and admin portals across web & mobile",
+    ],
+  },
+  {
+    slug: "petty-cash",
+    name: "Petty Cash",
+    role: "Package & Platform Engineer · Softzino",
+    tagline:
+      "Petty cash ERP module shipped as a Packagist package, Vue UI library, and standalone app.",
+    description:
+      "Softzino's petty cash module engineered three ways: a reusable Laravel package (softzino/pettycash-core on Packagist) owning the domain, a Vue UI package, and a standalone deployment. Integrates with Hishabi over a custom two-tier M2M authentication protocol.",
+    category: "web",
+    kind: "professional",
+    platforms: ["Web"],
+    tech: ["Laravel", "Package development", "Vue", "M2M auth"],
+    status: "live",
+    updated: "2026-11-01",
+    thumbnail: "/thumbs/petty-cash.svg",
+    links: {},
+    highlights: [
+      "Reusable Laravel package published on Packagist",
+      "Two-tier M2M auth integrating cleanly with Hishabi tenants",
+      "One domain, three surfaces: package, UI library, standalone app",
+    ],
+  },
+  {
+    slug: "garage-inventory",
+    name: "Garage Inventory",
+    role: "Backend Engineer · Modernization",
+    tagline:
+      "Modernizing a legacy multi-tenant inventory codebase with zero tenant downtime.",
+    description:
+      "Refactored a legacy multi-tenant garage inventory codebase into clean, maintainable Laravel modules — delivering substantial query performance gains while preserving 100% backward compatibility for active tenants.",
+    category: "web",
+    kind: "professional",
+    platforms: ["Web"],
+    tech: ["Laravel", "Multi-tenancy", "Refactoring", "Performance"],
+    status: "live",
+    updated: "2025-06-01",
+    thumbnail: "/thumbs/garage-inventory.svg",
+    links: {},
+    highlights: [
+      "Zero-downtime modernization of a multi-tenant legacy codebase",
+      "Clean module boundaries and database performance tuning",
     ],
   },
   {
     slug: "fooditown",
     name: "FoodiTown",
-    tagline: "Food delivery platform — four apps, one flow.",
+    role: "Full-Stack & Mobile Engineer · Delivery",
+    tagline:
+      "Food delivery ecosystem — customer, rider, kitchen, and admin apps in one flow.",
     description:
-      "An online food-delivery platform spanning the whole flow: a customer app to order, a delivery app for riders, a restaurant panel for kitchens and a full admin panel + API to run it all.",
+      "An online food-delivery platform covering the entire lifecycle: customer ordering app, rider delivery app, restaurant kitchen panel, and full admin portal + Laravel API.",
     category: "web",
     kind: "professional",
     platforms: ["Web", "Android", "iOS"],
@@ -562,16 +382,17 @@ export const apps: CatalogApp[] = [
     thumbnail: "/thumbs/fooditown.svg",
     links: {},
     highlights: [
-      "Customer, delivery, restaurant and admin surfaces",
-      "Order flow end-to-end: kitchen → rider → door",
+      "Four coordinated surfaces: Customer, Rider, Kitchen, Admin",
+      "End-to-end order orchestration from kitchen to doorstep",
     ],
   },
   {
     slug: "g-pos",
     name: "G-POS",
-    tagline: "An e-commerce POS system for retail counters.",
+    role: "Full-Stack Engineer · Retail POS",
+    tagline: "An e-commerce point-of-sale system for retail counters.",
     description:
-      "A point-of-sale system for e-commerce retail: counter sales, inventory and order management in one place.",
+      "A retail point-of-sale and e-commerce system combining counter checkout, stock tracking, and online order management in one platform.",
     category: "web",
     kind: "professional",
     platforms: ["Web"],
@@ -581,16 +402,37 @@ export const apps: CatalogApp[] = [
     thumbnail: "/thumbs/g-pos.svg",
     links: {},
     highlights: [
-      "Counter sales and inventory in one system",
-      "E-commerce order management",
+      "Counter sales and live inventory synchronized in one system",
+      "Unified e-commerce and in-store order management",
+    ],
+  },
+  {
+    slug: "autoofix",
+    name: "AutoOfix",
+    role: "Frontend Engineer · Nuxt 3",
+    tagline: "A content-driven company site on the Nuxt 3 stack.",
+    description:
+      "Website for AutoOfix built on Nuxt 3 and Nuxt Content — markdown-driven pages, static generation, and an effortless editing workflow.",
+    category: "web",
+    kind: "professional",
+    platforms: ["Web"],
+    tech: ["Nuxt 3", "Nuxt Content", "Vue"],
+    status: "live",
+    updated: "2026-11-01",
+    thumbnail: "/thumbs/autoofix.svg",
+    links: {},
+    highlights: [
+      "Nuxt 3 + Nuxt Content markdown-driven architecture",
+      "Self-serve content workflow without component changes",
     ],
   },
   {
     slug: "ibm-school",
     name: "IBM",
+    role: "Full-Stack Engineer · EdTech",
     tagline: "School management for Ibrahim Memorial Shikkha Niketon.",
     description:
-      "A school management system for Ibrahim Memorial Shikkha Niketon. The school manages students, teachers and parents in one place — plus admissions and school events.",
+      "A school management system for Ibrahim Memorial Shikkha Niketon handling students, teachers, parents, admissions, and school events in one platform.",
     category: "web",
     kind: "professional",
     platforms: ["Web"],
@@ -602,16 +444,17 @@ export const apps: CatalogApp[] = [
       site: "https://ibm.orbitsource.net/",
     },
     highlights: [
-      "Students, teachers and parents managed in one system",
-      "Admission and school-event management",
+      "Students, teachers, and parents unified in one portal",
+      "Admissions and school-event administration",
     ],
   },
   {
     slug: "unimass",
     name: "Unimass",
+    role: "Web Engineer · Corporate",
     tagline: "Corporate web presence for Unimass Holdings Ltd.",
     description:
-      "Corporate portfolio site for Unimass Holdings Ltd. — creating greater value of living for clients, landowners and stakeholders since 2010, built on long-term, mutually beneficial relationships.",
+      "Corporate portfolio site for Unimass Holdings Ltd. — showcasing real-estate value for clients, landowners, and stakeholders.",
     category: "web",
     kind: "professional",
     platforms: ["Web"],
@@ -623,16 +466,17 @@ export const apps: CatalogApp[] = [
       site: "https://unimassportfolio.atiar.info/",
     },
     highlights: [
-      "Corporate presence for an established holdings company",
-      "Content for clients, landowners and stakeholders",
+      "Corporate web presence for an established real-estate holdings group",
+      "Tailored sections for clients, landowners, and stakeholders",
     ],
   },
   {
     slug: "ebox-live",
     name: "Ebox-Live",
-    tagline: "An FTP media server for movies, series and documentaries.",
+    role: "Web Engineer · Media",
+    tagline: "An FTP media server for movies, series, and documentaries.",
     description:
-      "An FTP media server — browse and stream free movies, TV series and documentaries. Contents are regularly updated, with the latest multimedia always available.",
+      "An FTP media portal to browse and stream movies, TV series, and documentaries with a continuously updated multimedia library.",
     category: "web",
     kind: "professional",
     platforms: ["Web"],
@@ -644,16 +488,17 @@ export const apps: CatalogApp[] = [
       site: "http://103.49.168.173/home",
     },
     highlights: [
-      "Movies, TV series and documentaries in one server",
-      "Regularly updated content library",
+      "Movies, TV series, and documentaries indexed in one fast portal",
+      "Regularly updated multimedia catalog",
     ],
   },
   {
     slug: "rqbm",
     name: "RQBM",
+    role: "Backend Engineer · Hospitality & Vending",
     tagline: "QR-based menu and vending — order at the table, no app needed.",
     description:
-      "A QR-code menu and ordering platform: guests scan, browse the menu and order — with a vending variant extending the same flow to machines.",
+      "A QR-code menu and ordering platform where guests scan, browse, and order instantly — extended with a vending-machine variant.",
     category: "web",
     kind: "professional",
     platforms: ["Web"],
@@ -663,16 +508,17 @@ export const apps: CatalogApp[] = [
     thumbnail: "/thumbs/rqbm.svg",
     links: {},
     highlights: [
-      "Scan-to-order flow for restaurants",
-      "Vending-machine variant of the same platform",
+      "Frictionless scan-to-order restaurant flow",
+      "Vending-machine variant sharing the same core engine",
     ],
   },
   {
     slug: "crg",
     name: "CRG",
-    tagline: "House rental management — properties, tenants and payments.",
+    role: "Full-Stack Engineer · PropTech",
+    tagline: "House rental management — properties, tenants, and payments.",
     description:
-      "A house rental management system: properties, tenants, agreements and payment tracking in one place for landlords and managers.",
+      "A house rental management platform organizing properties, tenant agreements, and rent payment tracking for landlords and managers.",
     category: "web",
     kind: "professional",
     platforms: ["Web"],
@@ -682,16 +528,17 @@ export const apps: CatalogApp[] = [
     thumbnail: "/thumbs/crg.svg",
     links: {},
     highlights: [
-      "Properties, tenants and payments tracked together",
-      "Built for landlords and rental managers",
+      "Properties, tenant records, and rent schedules in one place",
+      "Purpose-built for landlords and property managers",
     ],
   },
   {
     slug: "e-touch",
     name: "E-Touch",
+    role: "Full-Stack Engineer · Inventory",
     tagline: "Inventory site for Etouch Engineering Ltd.",
     description:
-      "An inventory website built for Etouch Engineering Ltd. — products and stock managed in one place with a public catalog front end.",
+      "An inventory management system and public product catalog built for Etouch Engineering Ltd.",
     category: "web",
     kind: "professional",
     platforms: ["Web"],
@@ -701,8 +548,359 @@ export const apps: CatalogApp[] = [
     thumbnail: "/thumbs/e-touch.svg",
     links: {},
     highlights: [
-      "Inventory management for an engineering company",
-      "Public catalog front end",
+      "Stock & product management for an engineering firm",
+      "Public-facing catalog front end",
+    ],
+  },
+
+  // ─── Personal · Open-Source Products (Descending Impact) ──────────
+  {
+    slug: "mumin-mate",
+    name: "MuminMate",
+    nativeName: "মুমিন মেট",
+    role: "Creator & Maintainer · Native Android + PWA",
+    tagline:
+      "Automated prayer-time silent/vibrate scheduling & daily Islamic companion — zero phone rings in the masjid.",
+    description:
+      "MuminMate automatically switches your Android phone to silent or vibrate before each prayer begins and restores your ringer mode once prayer ends — paired with a clean Quran reader, Qibla compass, daily tracker, and bilingual বাংলা & English UI. Ships as both a native Android APK and an installable PWA.",
+    category: "mobile",
+    kind: "personal",
+    platforms: ["Android", "PWA", "Web"],
+    tech: ["Flutter", "Dart", "Android DND", "PWA", "Offline-first"],
+    status: "beta",
+    version: "0.1.0-beta.1",
+    updated: "2026-12-25",
+    featured: true,
+    thumbnail: "/thumbs/mumin-mate.png",
+    links: {
+      site: "https://tamzidpeace.github.io/mumin-mate/",
+      repo: "https://github.com/tamzidpeace/mumin-mate",
+      download: "https://github.com/tamzidpeace/mumin-mate/releases",
+      docs: "https://github.com/tamzidpeace/mumin-mate#readme",
+    },
+    highlights: [
+      "Automatic prayer-time DND / vibrate scheduling with safe ringer restoration",
+      "Complete Quran reader, Qibla direction, and daily worship tracking",
+      "Available as both a Native Android APK and an installable Web PWA",
+      "Bilingual বাংলা & English interface with zero ads or tracking",
+    ],
+  },
+  {
+    slug: "tohobil",
+    name: "Tohobil",
+    nativeName: "তহবিল",
+    role: "Creator & Maintainer · Native Android + PWA",
+    tagline:
+      "Local-first personal & family finance manager — track every taka across accounts, budgets, loans & voice entry.",
+    description:
+      "Tohobil (formerly Hisheb) is a private, local-first personal and family expense manager built with Flutter Clean Architecture + Riverpod. Supports multi-account balances, budgets, loans, recurring bills, voice expense logging, CSV/PDF reports, and optional cloud sync — shipping as both a native Android APK and an installable PWA.",
+    category: "mobile",
+    kind: "personal",
+    platforms: ["Android", "PWA", "Web"],
+    tech: ["Flutter", "Dart", "Riverpod", "PWA", "Local-first"],
+    status: "beta",
+    version: "0.2.0-beta.1",
+    updated: "2026-12-25",
+    featured: true,
+    thumbnail: "/thumbs/tohobil.png",
+    links: {
+      site: "https://tamzidpeace.github.io/tohobil/",
+      repo: "https://github.com/tamzidpeace/tohobil-app",
+      download: "https://github.com/tamzidpeace/tohobil-app/releases",
+      docs: "https://github.com/tamzidpeace/tohobil-app#readme",
+    },
+    highlights: [
+      "Local-first personal & family ledger covering accounts, budgets, loans & shopping lists",
+      "Quick voice entry, recurring transactions, and visual spending analytics",
+      "Available as a Native Android APK alongside an installable Web PWA",
+      "Clean Architecture + Riverpod with bilingual বাংলা & English support",
+    ],
+  },
+  {
+    slug: "chirkut",
+    name: "Chirkut",
+    nativeName: "চিরকুট",
+    role: "Creator & Maintainer · Cross-Platform Notes",
+    tagline:
+      "Sticky notes that stay on your device — pin floating notes, encrypt privately, trilingual across desktop, Android & PWA.",
+    description:
+      "Chirkut is a privacy-first sticky notes app for macOS, Linux, Windows, Android, and Web PWA. Pin floating notes above other windows, encrypt private notes individually, and write in English, Bengali, or Arabic — stored locally in SQLite (native apps) or IndexedDB (PWA) with zero account or telemetry.",
+    category: "desktop",
+    kind: "personal",
+    platforms: ["macOS", "Linux", "Windows", "Android", "PWA"],
+    tech: ["TypeScript", "Tauri", "SQLite", "IndexedDB", "PWA"],
+    status: "beta",
+    version: "0.1.0-beta.5",
+    license: "MIT",
+    updated: "2026-12-20",
+    featured: true,
+    thumbnail: "/thumbs/chirkut.png",
+    links: {
+      site: "https://tamzidpeace.github.io/chirkut/",
+      repo: "https://github.com/tamzidpeace/chirkut",
+      download: "https://github.com/tamzidpeace/chirkut/releases",
+      docs: "https://github.com/tamzidpeace/chirkut#readme",
+    },
+    highlights: [
+      "Pin floating sticky notes above other windows with per-note encryption",
+      "Trilingual UI in English, বাংলা, and العربية with zero telemetry",
+      "Local-first storage in SQLite (native macOS/Linux/Windows/Android) and IndexedDB (PWA)",
+    ],
+  },
+  {
+    slug: "agy-lens",
+    name: "Agy Lens",
+    role: "Creator & Maintainer · AI Observability Plugin",
+    tagline:
+      "Real-time AI context-window monitor, token bloat inspector & loop guardrails for Antigravity.",
+    description:
+      "Agy Lens is an observability cockpit and MCP plugin for Antigravity that tracks live context-window usage, quota burn rate, setup footprint (skills, rules, MCPs), cross-chat search, and configurable loop/threshold guardrails before a session degrades.",
+    category: "plugin",
+    kind: "personal",
+    platforms: ["Antigravity", "MCP"],
+    tech: ["TypeScript", "MCP", "Observability", "Plugin"],
+    status: "beta",
+    version: "2.0.0-beta.1",
+    updated: "2026-12-22",
+    featured: true,
+    needsPublicSite: true,
+    thumbnail: "/thumbs/coming-soon.svg",
+    links: {
+      repo: "https://github.com/tamzidpeace/agy-lens",
+      docs: "https://github.com/tamzidpeace/agy-lens#readme",
+      download: "https://github.com/tamzidpeace/agy-lens/releases",
+    },
+    highlights: [
+      "Live context-window meter and token bloat breakdown",
+      "Cross-chat search and one-click session handoff summaries",
+      "Configurable threshold alerts and agent loop guardrails",
+    ],
+  },
+  {
+    slug: "tadhkirah",
+    name: "Tadhkirah",
+    nativeName: "তাযকিরাহ",
+    role: "Creator & Maintainer · Offline Islamic PWA",
+    tagline:
+      "73 concise cards of dua, ayat & hadith with meaning and source — 100% offline remembrance PWA.",
+    description:
+      "Tadhkirah brings 73 curated cards of daily dua, ayat, and authentic hadith organized by time of day (dawn, morning, noon, evening, night) with Bangla & English meanings and verified sources. Works 100% offline with zero ads and zero accounts.",
+    category: "pwa",
+    kind: "personal",
+    platforms: ["Web", "PWA", "Android", "iOS"],
+    tech: ["TypeScript", "PWA", "Offline-first", "Static Web"],
+    status: "beta",
+    version: "0.1.0-beta.2",
+    updated: "2026-12-18",
+    featured: true,
+    thumbnail: "/thumbs/tadhkirah.png",
+    links: {
+      site: "https://tamzidpeace.github.io/tadhkirah/",
+      repo: "https://github.com/tamzidpeace/tadhkirah",
+      download: "https://github.com/tamzidpeace/tadhkirah/releases",
+      docs: "https://github.com/tamzidpeace/tadhkirah#readme",
+    },
+    highlights: [
+      "100% offline-capable PWA — works reliably without internet",
+      "Calm, distraction-free layout with zero ads and zero analytics tracking",
+      "Installable on Android, iOS, and desktop browsers",
+    ],
+  },
+  {
+    slug: "traceoff",
+    name: "TraceOff",
+    role: "Creator & Maintainer · Privacy Web Tool",
+    tagline:
+      "Scrub hidden GPS, EXIF & author metadata from images and PDFs — 100% in your browser.",
+    description:
+      "Inspect and losslessly scrub GPS coordinates, camera/device EXIF, XMP, AI & C2PA Content Credentials, and deep PDF metadata directly inside your browser. Zero uploads, zero accounts, works offline as a PWA under MIT.",
+    category: "web",
+    kind: "personal",
+    platforms: ["Web", "Offline-ready"],
+    tech: ["TypeScript", "Client-side only", "Privacy", "PWA-ready"],
+    status: "live",
+    license: "MIT",
+    updated: "2026-12-10",
+    featured: true,
+    thumbnail: "/thumbs/traceoff.png",
+    links: {
+      site: "https://tamzidpeace.github.io/traceoff/",
+      repo: "https://github.com/tamzidpeace/traceoff",
+      docs: "https://github.com/tamzidpeace/traceoff#readme",
+    },
+    highlights: [
+      "100% client-side — files never touch a remote server",
+      "Scrubs hidden metadata from JPEG, PNG, WebP, and PDF",
+      "Works offline right in the browser",
+    ],
+  },
+  {
+    slug: "hawa-aqi",
+    name: "Hawa",
+    nativeName: "হাওয়া",
+    role: "Creator & Maintainer · Bilingual AQI PWA",
+    tagline:
+      "Live neighborhood air quality and practical health guidance in বাংলা & English.",
+    description:
+      "A progressive web app delivering real-time Air Quality Index readings and actionable health guidance tailored for Bangladesh. Bilingual by default, installable on any phone, and powered by Open-Meteo open data.",
+    category: "pwa",
+    kind: "personal",
+    platforms: ["Web", "Android", "iOS"],
+    tech: ["React", "Vite", "TypeScript", "PWA", "Open-Meteo API"],
+    status: "live",
+    updated: "2026-11-13",
+    thumbnail: "/thumbs/hawa-aqi.png",
+    links: {
+      site: "https://hawa-aqi.vercel.app",
+      repo: "https://github.com/tamzidpeace/hawa-aqi",
+      docs: "https://github.com/tamzidpeace/hawa-aqi#readme",
+    },
+    highlights: [
+      "Real-time AQI with practical health advice in বাংলা and English",
+      "Installable PWA — fast and offline-tolerant after first load",
+      "Powered by open air-quality telemetry (Open-Meteo)",
+    ],
+  },
+  {
+    slug: "clipo",
+    name: "Clipo",
+    role: "Creator & Maintainer · Native Desktop Utility",
+    tagline:
+      "Clipboard history & snippet manager that lives in your menubar — native Rust + Tauri v2.",
+    description:
+      "A cross-platform clipboard history and snippet manager built natively with Rust, Tauri v2, and Svelte 5. Searchable history, pinned snippets, and instant recall across Windows, macOS, and Linux with a tiny memory footprint.",
+    category: "desktop",
+    kind: "personal",
+    platforms: ["Windows", "macOS", "Linux"],
+    tech: ["Rust", "Tauri v2", "Svelte 5", "TypeScript"],
+    status: "building",
+    updated: "2026-11-26",
+    needsPublicSite: true,
+    thumbnail: "/thumbs/coming-soon.svg",
+    links: {
+      repo: "https://github.com/tamzidpeace/clipo",
+      docs: "https://github.com/tamzidpeace/clipo#readme",
+      download: "https://github.com/tamzidpeace/clipo/releases",
+    },
+    highlights: [
+      "Searchable clipboard history with pinned reusable snippets",
+      "Native Rust + Tauri v2 performance with minimal RAM usage",
+      "Single codebase targeting macOS, Windows, and Linux",
+    ],
+  },
+  {
+    slug: "lekhok",
+    name: "Lekhok",
+    nativeName: "লেখক",
+    role: "Creator & Maintainer · Native Markdown Editor",
+    tagline:
+      "A ~6MB native, distraction-free Markdown writing studio built with Rust & Tauri v2.",
+    description:
+      "Lekhok is an ultra-lightweight (~6MB) native Markdown editor tuned for fast writing on macOS (including Intel Macs). Built with Rust and Tauri v2 for instant startup, clean typography, and local file ownership.",
+    category: "desktop",
+    kind: "personal",
+    platforms: ["macOS", "Desktop"],
+    tech: ["Rust", "Tauri v2", "TypeScript", "Markdown"],
+    status: "beta",
+    version: "0.8.0-l2",
+    updated: "2026-12-12",
+    needsPublicSite: true,
+    thumbnail: "/thumbs/coming-soon.svg",
+    links: {
+      repo: "https://github.com/tamzidpeace/lekhok",
+      docs: "https://github.com/tamzidpeace/lekhok#readme",
+      download: "https://github.com/tamzidpeace/lekhok/releases",
+    },
+    highlights: [
+      "~6MB native binary with instant startup and low memory footprint",
+      "First-class Intel Mac support via Rust + Tauri v2",
+      "Distraction-free Markdown editing with local file ownership",
+    ],
+  },
+  {
+    slug: "llm-watch",
+    name: "LLM Watch",
+    role: "Creator & Maintainer · Native Linux Rust App",
+    tagline:
+      "Native Linux GTK4/libadwaita desktop monitor for AI coding usage, quotas & costs.",
+    description:
+      "LLM Watch is a native Rust desktop application built with GTK4 and libadwaita to track AI model usage, token spend, and rate limits across coding workflows directly from the Linux desktop.",
+    category: "desktop",
+    kind: "personal",
+    platforms: ["Linux"],
+    tech: ["Rust", "GTK4", "libadwaita", "AI Telemetry"],
+    status: "beta",
+    version: "0.3.0-beta.1",
+    updated: "2026-12-15",
+    needsPublicSite: true,
+    thumbnail: "/thumbs/coming-soon.svg",
+    links: {
+      repo: "https://github.com/tamzidpeace/llm-watch",
+      docs: "https://github.com/tamzidpeace/llm-watch#readme",
+      download: "https://github.com/tamzidpeace/llm-watch/releases",
+    },
+    highlights: [
+      "Native GTK4 + libadwaita UI written in Rust",
+      "Monitors LLM token burn, quotas, and coding session costs",
+      "Fast, lightweight Linux-first developer utility",
+    ],
+  },
+  {
+    slug: "potrika",
+    name: "Potrika",
+    nativeName: "পত্রিকা",
+    role: "Creator & Maintainer · Static Web",
+    tagline: "Every Bangladeshi newspaper, one ad-free reading room.",
+    description:
+      "A directory of Bangladeshi newspapers with clean, ad-free reading. Rebuilt statically every hour — no database, no tracking, no clutter. Free and MIT-licensed.",
+    category: "web",
+    kind: "personal",
+    platforms: ["Web"],
+    tech: ["TypeScript", "Static site", "Hourly rebuilds"],
+    status: "beta",
+    version: "0.0.1-beta",
+    license: "MIT",
+    updated: "2026-11-28",
+    needsPublicSite: true,
+    thumbnail: "/thumbs/coming-soon.svg",
+    links: {
+      repo: "https://github.com/tamzidpeace/potrika-web",
+      docs: "https://github.com/tamzidpeace/potrika-web#readme",
+      download: "https://github.com/tamzidpeace/potrika-web/releases",
+    },
+    highlights: [
+      "Ad-free reading across major Bangladeshi newspapers",
+      "Hourly static rebuilds — zero database, zero tracking",
+      "Open source under MIT",
+    ],
+  },
+  {
+    slug: "touch-block",
+    name: "Touch Block",
+    role: "Creator & Maintainer · Android Utility",
+    tagline:
+      "Lock the screen against stray fingers — hand your phone over safely.",
+    description:
+      "An Android utility that blocks accidental screen taps so you can hand your phone to a kid, show a photo, or play a video without interruptions. Configurable overlay settings and battery-friendly.",
+    category: "mobile",
+    kind: "personal",
+    platforms: ["Android"],
+    tech: ["Flutter", "Dart", "Android"],
+    status: "live",
+    version: "1.0.0+2",
+    updated: "2026-09-16",
+    needsPublicSite: true,
+    thumbnail: "/thumbs/coming-soon.svg",
+    links: {
+      repo: "https://github.com/tamzidpeace/touch-block",
+      docs: "https://github.com/tamzidpeace/touch-block#readme",
+      download: "https://github.com/tamzidpeace/touch-block/releases",
+      privacy: "/touch-block/privacy",
+    },
+    highlights: [
+      "One-tap full-screen touch lock with floating unlock control",
+      "Configurable overlay behavior and minimal battery impact",
+      "Built for handing phones safely to kids or watching videos",
     ],
   },
 ];
@@ -722,32 +920,81 @@ export const categoryMeta: Record<AppCategory, { label: string }> = {
 };
 
 export const kindMeta: Record<AppKind, { label: string }> = {
-  personal: { label: "Personal" },
   professional: { label: "Professional" },
+  personal: { label: "Personal" },
 };
 
 export const catalogStats = {
   shipped: apps.length,
-  personal: apps.filter((a) => a.kind === "personal").length,
   professional: apps.filter((a) => a.kind === "professional").length,
+  personal: apps.filter((a) => a.kind === "personal").length,
 };
 
 export function getApp(slug: string): CatalogApp | undefined {
   const normalized = slug.toLowerCase();
+  if (normalized === "hisheb") {
+    return apps.find((a) => a.slug === "tohobil");
+  }
   return apps.find((a) => a.slug.toLowerCase() === normalized);
 }
 
-export function getFeaturedApps(count = 3): CatalogApp[] {
-  const personal = apps.filter((a) => a.kind === "personal");
-  const featured = personal.filter((a) => a.featured);
-  return (featured.length >= count ? featured : [...featured, ...personal]).slice(0, count);
+export function getFeaturedApps(count = 5): CatalogApp[] {
+  const featured = apps.filter((a) => a.featured);
+  return (featured.length >= count ? featured : [...featured, ...apps]).slice(0, count);
+}
+
+export interface JourneyChapter {
+  id: string;
+  kicker: string;
+  title: string;
+  subtitle: string;
+  items: CatalogApp[];
+}
+
+const HOME_ENTERPRISE_SLUGS = [
+  "hishabi",
+  "softzino-platform",
+  "jibon-sheba",
+  "limadi",
+  "virtualq",
+];
+
+const HOME_PERSONAL_SLUGS = [
+  "mumin-mate",
+  "tohobil",
+  "chirkut",
+  "tadhkirah",
+  "traceoff",
+];
+
+export function getHomeJourneyChapters(): JourneyChapter[] {
+  const pick = (slugs: string[]) =>
+    slugs.map((s) => apps.find((a) => a.slug === s)).filter((a): a is CatalogApp => Boolean(a));
+
+  return [
+    {
+      id: "enterprise",
+      kicker: "chapter 01 · enterprise & client systems",
+      title: "Production systems I've architected & led.",
+      subtitle:
+        "ERP, multi-tenant POS, stock & e-commerce, hospital diagnostics, international fleet/delivery, queue management, mobile apps & hardware integrations.",
+      items: pick(HOME_ENTERPRISE_SLUGS),
+    },
+    {
+      id: "personal",
+      kicker: "chapter 02 · personal & open-source products",
+      title: "Tools I build & ship independently.",
+      subtitle:
+        "Ranked by impact — native Android APKs, cross-platform desktop tools, and offline-first PWAs with live public websites.",
+      items: pick(HOME_PERSONAL_SLUGS),
+    },
+  ];
 }
 
 export function getRelatedApps(slug: string, count = 3): CatalogApp[] {
   const current = getApp(slug);
   if (!current) return apps.slice(0, count);
   const others = apps.filter((a) => a.slug !== current.slug);
-  // Rank: same kind first, then same category
   const scored = others.map((a) => ({
     app: a,
     score: (a.kind === current.kind ? 2 : 0) + (a.category === current.category ? 1 : 0),

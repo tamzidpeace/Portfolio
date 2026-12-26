@@ -24,13 +24,18 @@ function AppCard({ app, index }: AppCardProps): React.ReactElement {
     >
       {/* Thumbnail — full-bleed to the card edges */}
       {app.thumbnail && (
-        <div className="relative mb-6 -mx-6 sm:-mx-7 -mt-6 sm:-mt-7 h-36 sm:h-40 overflow-hidden border-b border-line bg-raise">
+        <div className="relative mb-6 -mx-6 sm:-mx-7 -mt-6 sm:-mt-7 h-40 sm:h-44 overflow-hidden border-b border-line bg-raise">
           <img
             src={app.thumbnail}
             alt=""
             loading="lazy"
-            className="h-full w-full object-cover opacity-95 transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover object-top opacity-95 transition-transform duration-500 group-hover:scale-[1.03]"
           />
+          {app.needsPublicSite && (
+            <span className="absolute right-2.5 bottom-2.5 rounded-full border border-accent/40 bg-bg/85 px-2.5 py-0.5 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-accent backdrop-blur-md">
+              Site planned
+            </span>
+          )}
         </div>
       )}
 
