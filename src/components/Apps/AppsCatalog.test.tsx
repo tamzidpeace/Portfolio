@@ -53,7 +53,6 @@ describe("Portfolio v4 Catalog & AppJourney", () => {
       "clipo",
       "lekhok",
       "llm-watch",
-      "potrika",
       "touch-block",
     ];
     for (const slug of plannedSlugs) {

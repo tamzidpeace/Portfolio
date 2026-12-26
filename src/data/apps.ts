@@ -861,7 +861,6 @@ export const apps: CatalogApp[] = [
     version: "0.0.1-beta",
     license: "MIT",
     updated: "2026-11-28",
-    needsPublicSite: true,
     thumbnail: "/thumbs/coming-soon.svg",
     links: {
       repo: "https://github.com/tamzidpeace/potrika-web",

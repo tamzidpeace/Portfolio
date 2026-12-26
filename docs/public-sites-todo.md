@@ -17,8 +17,9 @@ Once each public website goes live:
 | 2 | **Clipo** | `tamzidpeace/clipo` | In development | `https://tamzidpeace.github.io/clipo/` | Cross-platform Tauri v2 + Rust + Svelte 5 clipboard history & snippet manager (macOS, Windows, Linux). |
 | 3 | **Lekhok (`লেখক`)** | `tamzidpeace/lekhok` | `v0.8.0-l2` | `https://tamzidpeace.github.io/lekhok/` | ~6 MB native Intel Mac Markdown editor (Tauri v2 + Rust). Direct `.dmg` download page + feature showcase. |
 | 4 | **LLM Watch** | `tamzidpeace/llm-watch` | `v0.3.0-beta.1` | `https://tamzidpeace.github.io/llm-watch/` | Native Linux GTK4/libadwaita AI usage & cost watch (Rust). Has GNOME screenshots in repo. |
-| 5 | **Potrika (`পত্রিকা`)** | `tamzidpeace/potrika-web` | `v0.0.1-beta` | `https://tamzidpeace.github.io/potrika-web/` (or custom domain) | Ad-free Bangladeshi newspaper directory with hourly static rebuilds. |
-| 6 | **Touch Block** | `tamzidpeace/touch-block` | `1.0.0+2` | `https://tamzidpeace.github.io/touch-block/` | Flutter Android floating screen touch-lock overlay for kids/video calls (APK download + privacy page link). |
+| 5 | **Touch Block** | `tamzidpeace/touch-block` | `1.0.0+2` | `https://tamzidpeace.github.io/touch-block/` | Flutter Android floating screen touch-lock overlay for kids/video calls (APK download + privacy page link). |
+
+> **Note on Potrika (`পত্রিকা`):** `tamzidpeace/potrika-web` is itself a web application (ad-free Bangladeshi newspaper directory) and does not require a separate marketing website.
 
 ---
 
