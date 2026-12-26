@@ -182,7 +182,7 @@
   </url>
   <url>
     <loc>https://curious-arafat.vercel.app/apps/agy-lens</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -206,19 +206,25 @@
   </url>
   <url>
     <loc>https://curious-arafat.vercel.app/apps/clipo</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://curious-arafat.vercel.app/apps/lekhok</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://curious-arafat.vercel.app/apps/llm-watch</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://curious-arafat.vercel.app/apps/commit-craft</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -230,7 +236,7 @@
   </url>
   <url>
     <loc>https://curious-arafat.vercel.app/apps/touch-block</loc>
-    <lastmod>2026-09-16</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

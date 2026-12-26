@@ -39,6 +39,7 @@ describe("Portfolio v4 Catalog & AppJourney", () => {
       "clipo",
       "lekhok",
       "llm-watch",
+      "commit-craft",
       "potrika",
       "touch-block",
     ]);
@@ -47,34 +48,14 @@ describe("Portfolio v4 Catalog & AppJourney", () => {
     expect(getApp("hisheb")?.slug).toBe("tohobil");
   });
 
-  test("personal apps without public websites use coming-soon placeholder", () => {
-    const plannedSlugs = [
-      "agy-lens",
-      "clipo",
-      "lekhok",
-      "llm-watch",
-      "touch-block",
-    ];
-    for (const slug of plannedSlugs) {
-      const app = getApp(slug);
-      expect(app?.needsPublicSite).toBe(true);
-      expect(app?.thumbnail).toBe("/thumbs/coming-soon.svg");
-      expect(app?.links.site).toBeUndefined();
-    }
+  test("all personal apps have live public websites and real thumbnails", () => {
+    const personalApps = apps.filter((a) => a.kind === "personal");
+    expect(personalApps).toHaveLength(13);
 
-    const livePersonalSlugs = [
-      "mumin-mate",
-      "tohobil",
-      "chirkut",
-      "tadhkirah",
-      "traceoff",
-      "hawa-aqi",
-    ];
-    for (const slug of livePersonalSlugs) {
-      const app = getApp(slug);
-      expect(app?.needsPublicSite).toBeFalsy();
-      expect(app?.thumbnail).toBe(`/thumbs/${slug}.png`);
-      expect(app?.links.site).toBeTruthy();
+    for (const app of personalApps) {
+      expect(app.needsPublicSite).toBeFalsy();
+      expect(app.thumbnail).toBe(`/thumbs/${app.slug}.png`);
+      expect(app.links.site).toBeTruthy();
     }
   });
 
