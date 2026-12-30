@@ -412,6 +412,9 @@ const Footer: React.FC = React.memo(() => {
             <span>
               <span className="text-accent">●</span> {profile.availability}
             </span>
+            <span className="tabular-nums" title="Site visits">
+              <span data-my-analytics-count>—</span> visits
+            </span>
             {clock && (
               <span className="tabular-nums" aria-label="Local time in Dhaka">
                 dhaka {clock}
